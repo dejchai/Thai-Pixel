@@ -6,28 +6,25 @@
 
 
    thaipixel "ยินดีต้อนรับสู่ Discord น้องแมวๆ" --mode text --pixel-cols 160
+   thaipixel "รักแล้วเด้อ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SM pixxa.ttf"
+   thaipixel "อนาคตในอดีต" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\FC Retrofit [Non-commercial].ttf" --pixel-cols 120
+   thaipixel "กรุงเทพ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
+   thaipixel "กรุงเทพ" --mode text --cell-glyphs "กทม" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
+   thaipixel "ไม่มี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_Maimee.ttf" --pixel-cols 100
+   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette unix-green
+   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette gameboy
+   thaipixel "นักเก็ต" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 120  --palette amber-crt
+   thaipixel "นักเก็ตสองอัน" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 200  --palette amber-crt > nugget.ansi
+   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette gameboy --shadow --shadow-palette neon-yellow-pink
 
+#Image
+thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png
+thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
+thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
+python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
+python -m thaipixel "นักเก็ต" --mode image --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 120 --output Nugget.png --palette green-purple
+python -m thaipixel "ผัดไทย" --mode image --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette ice-terminal --output padthai.png
+python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
+python -m thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
 
-
-   thaipixel "ของน้องแมวๆ" --mode text --pixel-cols 40
-   thaipixel "แพ้ = CE+" --mode ansi --pixel-cols 80 --glitch-text off
-   thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
-   thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png
-   thaipixel "สวัสดี" --mode text 
-   thaipixel "สวัสดี" --mode ansi --pixel-cols 120 --palette cyan-yellow
-
-   thaipixel "บ้านแมว" --mode text --pixel-cols 40
-
-   thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
-SM pixxa
-
-FC Retrofit [Non-commercial].ttf
-TorsilpThaiMai.ttf
-
-python -m thaipixel "รักแล้วเด้อ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SM pixxa.ttf"
-
-python -m thaipixel "อนาคตในอดีต" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\FC Retrofit [Non-commercial].ttf" --pixel-cols 120
-python -m thaipixel "กรุงเทพ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
-
-python -m thaipixel "สวัสดี" --mode text --cell-glyphs "กขฮ๑" --pixel-cols 40
-python -m thaipixel "สวัสดี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
+thaipixel "นักเก็ตสองอัน" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 200  --palette amber-crt

@@ -45,7 +45,10 @@ Image output uses the palette colors across the rendered text. ANSI mode emits t
 - `--palette NAME` selects one of the built-in palettes.
 - `--glitch VALUE` applies image glitching. Use `--seed INTEGER` to make glitch output reproducible.
 - `--glitch-text off|rgb|full` selects terminal glitch styling.
-- `--output PATH` saves a PNG in image mode or a UTF-8 text file in text/ansi mode.
+- ANSI mode emits color only when stdout is an interactive terminal with ANSI support. Redirected output and unsupported terminals receive plain text.
+- `--plain` or `--no-ansi` disables colors in ANSI mode. `--safe` also clamps the width and uses the built-in block glyphs instead of `--cell-glyphs`.
+- ANSI-mode `--pixel-cols` is clamped to the terminal width minus two columns; a warning is written to stderr. Thai or combining characters in `--cell-glyphs` also produce a cursor-safety warning.
+- `--output PATH` saves a PNG in image mode or a UTF-8 text file in text/ansi mode. ANSI mode writes plain text to files.
 
 Example with a fixed glitch seed:
 
@@ -117,3 +120,14 @@ python -c "import thaipixel; print(thaipixel.__file__)"
 In the validation environment for this checkout, Pillow 13.0.0 does not include RAQM. Tests there exercise the HarfBuzz fallback; the RAQM-enabled path has not been confirmed in that environment.
 
 Known test issue in this checkout: a verbose pytest run (`-v`) can trigger an internal error in `test_terminal_width_is_clamped`, whose `shutil.get_terminal_size` mock does not accept the `fallback` keyword. Use `-q` until that test is corrected.
+
+## FIGlet banners
+
+Banner mode creates multi-line FIGlet-style text independently of pixel rendering. Install its optional dependency and select a font with `--banner-font`:
+
+```powershell
+python -m pip install -e ".[banner]"
+python -m thaipixel "ASCII SHADOW" --mode banner --banner-font ansi_shadow
+```
+
+Use `--output banner.txt` to save the result as plain UTF-8 text. Banner mode defaults to the `ansi_shadow` font; choose another installed FIGlet font with `--banner-font` and adjust wrapping with `--banner-width`.

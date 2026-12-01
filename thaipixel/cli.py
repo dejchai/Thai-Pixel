@@ -2,10 +2,14 @@
 
 import argparse
 import difflib
+import os
 import re
+import shutil
 import sys
+import unicodedata
 from typing import Optional, Sequence
 
+from .banner import render_banner
 from .core import render_thai
 from .palette import PALETTES
 from .shaping import BUNDLED_FONTS
@@ -46,6 +50,64 @@ def _palette_name(value: str) -> str:
     raise argparse.ArgumentTypeError(message)
 
 
+def _supports_ansi(stream) -> bool:
+    """Return whether colored ANSI output is appropriate for this terminal."""
+    try:
+        if not stream.isatty():
+            return False
+    except (AttributeError, OSError, ValueError):
+        return False
+    term = os.environ.get("TERM")
+    if term and term.lower() == "dumb":
+        return False
+    if sys.platform == "win32":
+        # Windows Terminal advertises ANSI support with WT_SESSION; TERM is
+        # commonly unset there, so it cannot be required on Windows.
+        return bool(os.environ.get("WT_SESSION"))
+    return bool(term)
+
+
+def _clamp_ansi_width(pixel_cols: int, reserve: int = 0) -> int:
+    """Keep ANSI output clear of the terminal's right edge."""
+    terminal_width = shutil.get_terminal_size().columns
+    maximum = max(1, terminal_width - 2 - reserve)
+    if pixel_cols > maximum:
+        print(
+            f"Warning: clamped --pixel-cols from {pixel_cols} to {maximum} to fit terminal width.",
+            file=sys.stderr,
+        )
+        return maximum
+    return pixel_cols
+
+
+def _warn_risky_cell_glyphs(cell_glyphs: Optional[str]) -> None:
+    if not cell_glyphs:
+        return
+    has_combining = any(unicodedata.combining(char) for char in cell_glyphs)
+    has_thai = any("\u0e00" <= char <= "\u0e7f" for char in cell_glyphs)
+    if has_combining or has_thai:
+        print(
+            "Warning: --cell-glyphs contains Thai or combining characters; "
+            "they may shift the PowerShell cursor. Prefer single-width glyphs without vowel marks.",
+            file=sys.stderr,
+        )
+
+
+def _write_ansi_art(rendered: str, use_ansi: bool) -> None:
+    """Write completed art and leave a best-effort color reset on the terminal."""
+    try:
+        sys.stdout.write(rendered + "\n")
+        sys.stdout.flush()
+    finally:
+        if use_ansi:
+            try:
+                sys.stdout.write("\x1b[0m")
+                sys.stdout.flush()
+            except (OSError, ValueError):
+                # A broken output pipe may also reject the reset sequence.
+                pass
+
+
 class HelpfulArgumentParser(argparse.ArgumentParser):
     """Argument parser that adds practical hints to command-line errors."""
 
@@ -77,8 +139,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("text", help='Thai text, for example "แพ้ = CE+"')
-    parser.add_argument("--mode", default="ansi", choices=("image", "text", "ansi"))
+    parser.add_argument("--mode", default="ansi", choices=("image", "text", "ansi", "banner"))
     parser.add_argument("--pixel-cols", type=_positive_int, default=80)
+    parser.add_argument("--banner-font", default="ansi_shadow",
+                        help="FIGlet font for banner mode (default: ansi_shadow)")
+    parser.add_argument("--banner-width", type=_positive_int, default=80,
+                        help="maximum banner width in columns (default: 80)")
     parser.add_argument("--output-width", type=_positive_int, default=None, help="final image width in pixels (image mode only)")
     parser.add_argument("--output", default=None, help="output image or text path (image default: out.png)")
     parser.add_argument("--palette", type=_palette_name, metavar="NAME", help=palette_help)
@@ -88,23 +154,71 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     font_options.add_argument("--font-path", default=None,
                               help="path to a .ttf/.otf font file; overrides the bundled default")
     parser.add_argument("--cell-glyphs", default=None, metavar="CHARS",
-                        help="cycle these letters/numbers through filled text cells, e.g. กขฮ๑")
+                        help="optional repeating glyph pattern for filled cells or image texture, e.g. กขฮ๑")
+    parser.add_argument("--shadow", action="store_true", help="add a dark shadow down and right")
+    parser.add_argument("--shadow-palette", type=_palette_name, metavar="NAME",
+                        help="palette used for the shadow (requires --shadow)")
     parser.add_argument("--glitch", type=_non_negative_float, default=0.0)
     parser.add_argument("--seed", type=int, default=None, help="lock glitch randomness for reproducible output")
     parser.add_argument("--glitch-text", default="off", choices=("off", "rgb", "full"))
+    parser.add_argument("--safe", action="store_true",
+                        help="plain ansi-mode output, clamped width, and built-in single-cell glyphs")
+    parser.add_argument("--plain", "--no-ansi", dest="plain", action="store_true",
+                        help="disable ANSI colors in ansi mode")
     args = parser.parse_args(argv)
     font_options = {"font_name": args.font} if args.font_path is None else {"font_path": args.font_path}
 
-    if args.mode == "image" and args.cell_glyphs is not None:
-        parser.error("--cell-glyphs is available only in text and ansi modes")
-    if args.mode in ("text", "ansi") and args.output_width is not None:
-        parser.error("โหมดนี้ใช้ --pixel-cols แทน; --output-width ใช้ได้เฉพาะโหมด image")
+    if args.shadow_palette is not None and not args.shadow:
+        parser.error("--shadow-palette requires --shadow")
+    if args.mode != "image" and args.output_width is not None:
+        parser.error("--output-width is available only in image mode")
+    if args.mode == "banner" and args.cell_glyphs is not None:
+        parser.error("--cell-glyphs is not used in banner mode")
+    if args.mode != "ansi" and (args.safe or args.plain):
+        parser.error("--safe and --plain/--no-ansi are available only in ansi mode")
+
+    if args.mode == "banner":
+        try:
+            rendered = render_banner(args.text, font=args.banner_font, width=args.banner_width)
+        except (RuntimeError, ValueError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        if args.output:
+            try:
+                with open(args.output, "w", encoding="utf-8", newline="") as output_file:
+                    output_file.write(rendered + "\n")
+            except OSError as error:
+                print(f"error: could not save banner to {args.output!r}: {error}", file=sys.stderr)
+                return 1
+            print(f"saved banner {args.output}")
+        else:
+            print(rendered)
+        return 0
+
+    if args.mode == "ansi":
+        _warn_risky_cell_glyphs(args.cell_glyphs)
+        if args.safe and args.cell_glyphs:
+            print("Warning: --safe uses built-in block glyphs and ignores --cell-glyphs.", file=sys.stderr)
+        ansi_pixel_cols = _clamp_ansi_width(args.pixel_cols, reserve=2 if args.shadow else 0)
+        use_ansi = (
+            not args.safe
+            and not args.plain
+            and args.output is None
+            and _supports_ansi(sys.stdout)
+        )
+        ansi_cell_glyphs = None if args.safe else args.cell_glyphs
+    else:
+        ansi_pixel_cols = args.pixel_cols
+        use_ansi = False
+        ansi_cell_glyphs = args.cell_glyphs
 
     if args.mode == "image":
         try:
             image = render_thai(args.text, mode="image", pixel_cols=args.pixel_cols,
                                 output_width=args.output_width or 1200, palette=args.palette,
-                                glitch=args.glitch, seed=args.seed, **font_options)
+                                glitch=args.glitch, seed=args.seed,
+                                cell_glyphs=args.cell_glyphs, shadow=args.shadow,
+                                shadow_palette=args.shadow_palette, **font_options)
         except (OSError, ValueError, RuntimeError) as error:
             print(f"error: {error}", file=sys.stderr)
             print('Suggestion: install optional shaping support with python -m pip install -e ".[thai-shaping]" and ensure a Thai font is installed.', file=sys.stderr)
@@ -117,10 +231,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 1
         print(f"saved {args.output or 'out.png'} size={image.size}")
     else:
+        render_mode = "ansi" if args.mode == "ansi" and use_ansi else "text"
         try:
-            rendered = render_thai(args.text, mode=args.mode, pixel_cols=args.pixel_cols,
-                                   palette=args.palette, glitch_text=args.glitch_text, seed=args.seed,
-                                   cell_glyphs=args.cell_glyphs, **font_options)
+            rendered = render_thai(
+                args.text,
+                mode=render_mode,
+                pixel_cols=ansi_pixel_cols,
+                palette=args.palette,
+                glitch_text=args.glitch_text,
+                seed=args.seed,
+                cell_glyphs=ansi_cell_glyphs,
+                allow_combining_glyphs=(args.mode == "ansi"),
+                shadow=args.shadow,
+                shadow_palette=args.shadow_palette,
+                **font_options,
+            )
         except (OSError, ValueError, RuntimeError) as error:
             print(f"error: {error}", file=sys.stderr)
             print('Suggestion: install optional support with python -m pip install -e ".[thai-shaping]".', file=sys.stderr)
@@ -132,7 +257,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             except OSError as error:
                 print(f"error: could not save text to {args.output!r}: {error}", file=sys.stderr)
                 return 1
-            print(f"saved text {args.output}")
+            message_stream = sys.stderr if args.mode == "ansi" else sys.stdout
+            print(f"saved text {args.output}", file=message_stream)
+        elif args.mode == "ansi":
+            _write_ansi_art(rendered, use_ansi)
         else:
             print(rendered)
     return 0

@@ -13,6 +13,7 @@ dependencies = ["Pillow>=10.1"]
 [project.optional-dependencies]
 test = ["pytest>=7"]
 thai-shaping = ["uharfbuzz", "freetype-py"]
+banner = ["pyfiglet>=1.0.4"]
 
 [project.scripts]
 thaipixel = "thaipixel.cli:main"

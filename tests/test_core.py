@@ -151,5 +151,5 @@ def test_cli_renders_thai_without_raqm(monkeypatch, capsys):
     result = main(["โชคดีที่สุด", "--mode", "ansi", "--pixel-cols", "64"])
     captured = capsys.readouterr()
     assert result == 0
-    assert "\x1b[" in captured.out
+    assert "\x1b[" not in captured.out
     assert "RAQM is unavailable" not in captured.err
