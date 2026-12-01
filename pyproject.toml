@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thaipixel"
+version = "0.1.0"
+description = "Thai pixel text art for images and terminals"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["Pillow>=10.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+thai-shaping = ["uharfbuzz", "freetype-py"]
+
+[project.scripts]
+thaipixel = "thaipixel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["thaipixel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
