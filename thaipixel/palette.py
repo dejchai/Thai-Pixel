@@ -9,6 +9,12 @@ PALETTES: Dict[str, Dict[str, RGBColor]] = {
     "cyan-white": {"top": (0, 255, 255), "bottom": (255, 255, 255)},
     "green-purple": {"top": (0, 255, 120), "bottom": (180, 0, 255)},
     "mono-white": {"top": (255, 255, 255), "bottom": (255, 255, 255)},
+    "unix-green": {"top": (120, 255, 120), "bottom": (0, 180, 60)},
+    "amber-crt": {"top": (255, 220, 120), "bottom": (200, 90, 0)},
+    "cga": {"top": (0, 255, 255), "bottom": (255, 0, 255)},
+    "commodore": {"top": (128, 255, 255), "bottom": (0, 64, 192)},
+    "gameboy": {"top": (202, 220, 159), "bottom": (15, 56, 15)},
+    "ice-terminal": {"top": (190, 255, 255), "bottom": (40, 100, 255)},
 }
 
 

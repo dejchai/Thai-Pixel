@@ -19,3 +19,15 @@
    thaipixel "บ้านแมว" --mode text --pixel-cols 40
 
    thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
+SM pixxa
+
+FC Retrofit [Non-commercial].ttf
+TorsilpThaiMai.ttf
+
+python -m thaipixel "รักแล้วเด้อ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SM pixxa.ttf"
+
+python -m thaipixel "อนาคตในอดีต" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\FC Retrofit [Non-commercial].ttf" --pixel-cols 120
+python -m thaipixel "กรุงเทพ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
+
+python -m thaipixel "สวัสดี" --mode text --cell-glyphs "กขฮ๑" --pixel-cols 40
+python -m thaipixel "สวัสดี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100

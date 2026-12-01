@@ -17,6 +17,20 @@ def test_plain_text_contains_only_blocks_and_spaces():
     assert set(text.replace("\n", "")) <= set("█▀▄ ")
 
 
+def test_cli_can_use_thai_characters_for_filled_cells(capsys):
+    result = main(["สวัสดี", "--mode", "text", "--cell-glyphs", "กขฮ๑", "--pixel-cols", "40"])
+
+    captured = capsys.readouterr()
+    assert result == 0
+    assert captured.out.strip()
+    assert set(captured.out.replace("\n", "")) <= set("กขฮ๑ ")
+
+
+def test_cell_glyphs_reject_combining_marks():
+    with pytest.raises(ValueError, match="cell_glyphs must contain only letters or numbers"):
+        render_thai("สวัสดี", mode="text", cell_glyphs="ก่")
+
+
 def test_more_pixel_columns_increase_vertical_detail():
     narrow = render_thai("แพ้ = CE+", mode="text", pixel_cols=40)
     wide = render_thai("แพ้ = CE+", mode="text", pixel_cols=80)

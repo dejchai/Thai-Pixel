@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Thai-Pixel color palette collection</title>
+  <desc id="desc">Ten Thai-Pixel color palettes shown as gradient swatches with their names and endpoint colors.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101923"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+    <linearGradient id="neon-yellow-pink" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFE600"/><stop offset="1" stop-color="#FF00C8"/></linearGradient>
+    <linearGradient id="cyan-white" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="green-purple" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00FF78"/><stop offset="1" stop-color="#B400FF"/></linearGradient>
+    <linearGradient id="mono-white" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="unix-green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#78FF78"/><stop offset="1" stop-color="#00B43C"/></linearGradient>
+    <linearGradient id="amber-crt" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#FFDC78"/><stop offset="1" stop-color="#C85A00"/></linearGradient>
+    <linearGradient id="cga" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00FFFF"/><stop offset="1" stop-color="#FF00FF"/></linearGradient>
+    <linearGradient id="commodore" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#80FFFF"/><stop offset="1" stop-color="#0040C0"/></linearGradient>
+    <linearGradient id="gameboy" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#CADC9F"/><stop offset="1" stop-color="#0F380F"/></linearGradient>
+    <linearGradient id="ice-terminal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#BEFFFF"/><stop offset="1" stop-color="#2864FF"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope="0.62"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .ui{font-family:Inter,"Segoe UI",Arial,sans-serif}.mono{font-family:"Cascadia Code",Consolas,monospace}
+      .name{font-size:29px;font-weight:750;letter-spacing:.2px;fill:#fff;stroke:#071018;stroke-width:3px;paint-order:stroke;filter:url(#shadow)}
+      .hex{font-size:15px;font-weight:650;letter-spacing:1px;fill:#edf4fa;text-shadow:0 1px 3px #000}
+    </style>
+  </defs>
+  <rect width="1440" height="1120" fill="url(#bg)"/>
+  <circle cx="1330" cy="80" r="120" fill="#00ffb3" opacity=".045"/><circle cx="1300" cy="68" r="72" fill="none" stroke="#00ffb3" stroke-width="1" opacity=".12"/>
+  <text x="64" y="75" class="mono" font-size="16" font-weight="700" letter-spacing="4" fill="#64f8c5">THAI-PIXEL <tspan fill="#526274">/ COLOR SYSTEM</tspan></text>
+  <text x="64" y="145" class="ui" font-size="54" font-weight="800" fill="#f5f8fc">Palette collection</text>
+  <text x="67" y="184" class="ui" font-size="20" fill="#9cacbd">Ten terminal-inspired gradients · choose with <tspan class="mono" fill="#dce6ef">--palette NAME</tspan></text>
+  <g class="ui">
+    <g transform="translate(64 230)"><rect width="630" height="150" rx="18" fill="url(#neon-yellow-pink)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">neon-yellow-pink</text><text x="30" y="111" class="hex mono">#FFE600  →  #FF00C8</text></g>
+    <g transform="translate(746 230)"><rect width="630" height="150" rx="18" fill="url(#cyan-white)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".3"/><text x="28" y="67" class="name">cyan-white</text><text x="30" y="111" class="hex mono">#00FFFF  →  #FFFFFF</text></g>
+    <g transform="translate(64 398)"><rect width="630" height="150" rx="18" fill="url(#green-purple)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">green-purple</text><text x="30" y="111" class="hex mono">#00FF78  →  #B400FF</text></g>
+    <g transform="translate(746 398)"><rect width="630" height="150" rx="18" fill="url(#mono-white)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#bbc9d8" stroke-opacity=".65"/><text x="28" y="67" class="name" style="fill:#14202c;stroke:#fff;stroke-width:2px">mono-white</text><text x="30" y="111" class="hex mono" style="fill:#364556;text-shadow:none">#FFFFFF  →  #FFFFFF</text></g>
+    <g transform="translate(64 566)"><rect width="630" height="150" rx="18" fill="url(#unix-green)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">unix-green</text><text x="30" y="111" class="hex mono">#78FF78  →  #00B43C</text></g>
+    <g transform="translate(746 566)"><rect width="630" height="150" rx="18" fill="url(#amber-crt)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">amber-crt</text><text x="30" y="111" class="hex mono">#FFDC78  →  #C85A00</text></g>
+    <g transform="translate(64 734)"><rect width="630" height="150" rx="18" fill="url(#cga)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">cga</text><text x="30" y="111" class="hex mono">#00FFFF  →  #FF00FF</text></g>
+    <g transform="translate(746 734)"><rect width="630" height="150" rx="18" fill="url(#commodore)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">commodore</text><text x="30" y="111" class="hex mono">#80FFFF  →  #0040C0</text></g>
+    <g transform="translate(64 902)"><rect width="630" height="150" rx="18" fill="url(#gameboy)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">gameboy</text><text x="30" y="111" class="hex mono">#CADC9F  →  #0F380F</text></g>
+    <g transform="translate(746 902)"><rect width="630" height="150" rx="18" fill="url(#ice-terminal)"/><rect x="1" y="1" width="628" height="148" rx="17" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="28" y="67" class="name">ice-terminal</text><text x="30" y="111" class="hex mono">#BEFFFF  →  #2864FF</text></g>
+  </g>
+  <text x="64" y="1090" class="mono" font-size="14" fill="#718397">START COLOR  →  END COLOR</text>
+  <text x="1376" y="1090" text-anchor="end" class="mono" font-size="14" fill="#718397">THAI-PIXEL · RETRO TERMINAL PALETTES</text>
+</svg>

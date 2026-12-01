@@ -87,12 +87,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                               help="bundled Thai font (default: sarabun-bold)")
     font_options.add_argument("--font-path", default=None,
                               help="path to a .ttf/.otf font file; overrides the bundled default")
+    parser.add_argument("--cell-glyphs", default=None, metavar="CHARS",
+                        help="cycle these letters/numbers through filled text cells, e.g. กขฮ๑")
     parser.add_argument("--glitch", type=_non_negative_float, default=0.0)
     parser.add_argument("--seed", type=int, default=None, help="lock glitch randomness for reproducible output")
     parser.add_argument("--glitch-text", default="off", choices=("off", "rgb", "full"))
     args = parser.parse_args(argv)
     font_options = {"font_name": args.font} if args.font_path is None else {"font_path": args.font_path}
 
+    if args.mode == "image" and args.cell_glyphs is not None:
+        parser.error("--cell-glyphs is available only in text and ansi modes")
     if args.mode in ("text", "ansi") and args.output_width is not None:
         parser.error("โหมดนี้ใช้ --pixel-cols แทน; --output-width ใช้ได้เฉพาะโหมด image")
 
@@ -116,7 +120,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         try:
             rendered = render_thai(args.text, mode=args.mode, pixel_cols=args.pixel_cols,
                                    palette=args.palette, glitch_text=args.glitch_text, seed=args.seed,
-                                   **font_options)
+                                   cell_glyphs=args.cell_glyphs, **font_options)
         except (OSError, ValueError, RuntimeError) as error:
             print(f"error: {error}", file=sys.stderr)
             print('Suggestion: install optional support with python -m pip install -e ".[thai-shaping]".', file=sys.stderr)

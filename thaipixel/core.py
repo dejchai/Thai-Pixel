@@ -105,14 +105,26 @@ def render_text(text: str, font_path: Optional[str] = None, pixel_cols: int = 80
                 color_top: Optional[RGBColor] = None, color_bottom: Optional[RGBColor] = None,
                 palette: Optional[str] = None, use_color: bool = True,
                 glitch_text: str = "off", glitch_strength: float = 0.5,
-                seed: Optional[int] = None, font_name: str = "sarabun-bold") -> str:
-    """Render text as terminal cells using binary half-block characters."""
+                seed: Optional[int] = None, font_name: str = "sarabun-bold",
+                cell_glyphs: Optional[str] = None) -> str:
+    """Render text with half-blocks or a repeating caller-provided cell glyph set."""
     import random
+    import unicodedata
+
     rng = random if seed is None else random.Random(seed)
     if glitch_text not in ("off", "rgb", "full"):
         raise ValueError("glitch_text must be 'off', 'rgb', or 'full'")
     if pixel_cols <= 0:
         raise ValueError("pixel_cols must be greater than zero")
+    if cell_glyphs is not None and (
+        not cell_glyphs
+        or any(
+            unicodedata.category(char)[0] not in ("L", "N")
+            or unicodedata.east_asian_width(char) in ("W", "F")
+            for char in cell_glyphs
+        )
+    ):
+        raise ValueError("cell_glyphs must contain only letters or numbers, with no spaces or marks")
     fitted = _fit_pixel_cols(pixel_cols)
     if fitted != pixel_cols:
         print(f"clamped pixel-cols {pixel_cols} -> {fitted} to fit terminal", file=sys.stderr)
@@ -150,7 +162,10 @@ def render_text(text: str, font_path: Optional[str] = None, pixel_cols: int = 80
         parts = []
         for x in range(cols):
             a, b = top[x] >= 90, bottom[x] >= 90
-            glyph = "█" if a and b else "▀" if a else "▄" if b else " "
+            if cell_glyphs is not None:
+                glyph = cell_glyphs[((y // 2) * cols + x) % len(cell_glyphs)] if a or b else " "
+            else:
+                glyph = "█" if a and b else "▀" if a else "▄" if b else " "
             if not use_color:
                 parts.append(glyph)
                 continue

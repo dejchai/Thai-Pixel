@@ -1,97 +1,119 @@
 # Thai-Pixel
 
-Render Thai text as pixel art for PNG images or terminal output. The package provides a Python API and the `thaipixel` command.
+Turn Thai text into pixel art as a PNG or terminal output. Use the command line or the Python API.
 
 ## Install
 
-Python 3.9 or newer is required. Install the package, test tools, and Thai shaping support from this checkout:
+Install this checkout with Thai shaping support:
 
 ```powershell
-python -m pip install -e ".[test,thai-shaping]"
+python -m pip install -e ".[thai-shaping]"
 ```
 
-The `thai-shaping` extra contains `uharfbuzz` and `freetype-py`. Pillow is the runtime imaging dependency. Thai-Pixel bundles Sarabun Bold and Noto Sans Thai, each with its OFL license under `thaipixel/fonts/`. Sarabun Bold remains the default; the program does not silently fall back to system fonts. Select a bundled font with `--font`, or provide a local font file with `--font-path`.
-
-## Command line
-
-Render an image, terminal art, or a plain text file:
+The `thai-shaping` extra installs `uharfbuzz` and `freetype-py`. Pillow is installed as a required dependency. To run the test suite too, install the `test` extra:
 
 ```powershell
-thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
-thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
-thaipixel "ยินดีต้อนรับสู่ Discord น้องแมวๆ" --mode text --pixel-cols 160
-thaipixel "สวัสดี" --mode image --font noto-sans-thai --output greeting-noto.png
-thaipixel "สวัสดี" --mode image --font-path "C:\Fonts\MyThaiFont.ttf" --output greeting-custom.png
+python -m pip install -e ".[thai-shaping,test]"
 ```
 
-`--pixel-cols` controls the render grid resolution. `--output-width` sets the final image width and is available only in image mode. Supplying it with text or ansi mode is an error; use `--pixel-cols` for those modes. Text mode writes plain block characters and spaces. ANSI mode includes terminal color escape codes.
+## Quick start
 
-Use `--seed` to make glitch randomness reproducible:
+The CLI command is `thaipixel`. You can also run it as `python -m thaipixel`:
 
 ```powershell
-thaipixel "สวัสดี" --mode image --glitch 0.5 --seed 1 --output greeting.png
+python -m thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
+python -m thaipixel "สวัสดี" --mode ansi --palette unix-green
+python -m thaipixel "สวัสดี" --mode text
 ```
 
-Run `thaipixel --help` for all options. The module entry point is also available as `python -m thaipixel ...`.
+The default mode is `ansi`. Image mode saves a PNG (`out.png` by default); text and ansi modes print terminal art unless `--output` names a text file.
 
-Bundled font choices are `sarabun-bold` (the default) and `noto-sans-thai`. `--font` and `--font-path` cannot be used together. A custom font path must point to a readable `.ttf` or `.otf` file with Thai glyphs.
+## Palettes
+
+Use `--palette NAME` to select a color gradient. The gallery shows every built-in palette and its endpoint colors:
+
+![Thai-Pixel palette gallery](docs/images/palette-gallery.svg)
+
+Available names are `neon-yellow-pink`, `cyan-white`, `green-purple`, `mono-white`, `unix-green`, `amber-crt`, `cga`, `commodore`, `gameboy`, and `ice-terminal`.
+
+Image output uses the palette colors across the rendered text. ANSI mode emits terminal color codes; plain text mode is monochrome. For the classic green-terminal look, use `--palette unix-green`.
+
+## CLI options
+
+- `--pixel-cols N` sets the pixel grid width. For terminal output, the width may be clamped to fit the current terminal.
+- `--output-width N` sets the final PNG width in pixels. It is available only in image mode; text and ansi modes reject it. Use `--pixel-cols` for terminal output.
+- `--palette NAME` selects one of the built-in palettes.
+- `--glitch VALUE` applies image glitching. Use `--seed INTEGER` to make glitch output reproducible.
+- `--glitch-text off|rgb|full` selects terminal glitch styling.
+- `--output PATH` saves a PNG in image mode or a UTF-8 text file in text/ansi mode.
+
+Example with a fixed glitch seed:
+
+```powershell
+python -m thaipixel "สวัสดี" --mode image --glitch 0.5 --seed 1 --output greeting.png
+```
+
+Run `python -m thaipixel --help` to see the complete option list and examples.
+
+## Fonts
+
+Thai-Pixel bundles two licensed fonts in `thaipixel/fonts/`:
+
+- `sarabun-bold` is the default and uses `Sarabun-Bold.ttf`.
+- `noto-sans-thai` uses `NotoSansThai.ttf`.
+
+Choose a bundled font with `--font`:
+
+```powershell
+python -m thaipixel "ยินดีต้อนรับ" --mode image --font noto-sans-thai --output welcome.png
+```
+
+To try another Thai-capable TrueType or OpenType font, pass its path with `--font-path`:
+
+```powershell
+python -m thaipixel "สวัสดี" --mode image --font-path "C:\Fonts\MyThaiFont.ttf" --output custom-font.png
+```
+
+Use either `--font` or `--font-path`, not both. Thai-Pixel uses the selected or bundled font and does not silently substitute a system font. The bundled fonts include their license files.
+
+## Terminal characters
+
+Text and ansi modes normally use `█`, `▀`, and `▄` to represent pixels. Use `--cell-glyphs` to cycle letters or numbers through filled cells:
+
+```powershell
+python -m thaipixel "สวัสดี" --mode text --cell-glyphs "กขฮ๑"
+```
+
+A monospace terminal font helps keep columns aligned. Thai characters can have different display widths in proportional fonts and chat clients, so results may wrap or shift when pasted into those services.
 
 ## Python API
 
 ```python
-from thaipixel import render_thai, render_text
+from thaipixel import render_image, render_text, render_thai
 
-image = render_thai("แพ้ = CE+", mode="image", pixel_cols=100, output_width=1200,
-                    font_name="noto-sans-thai")
-image.save("pae.png")
+image = render_image("สวัสดี", palette="unix-green", output_width=1200)
+image.save("greeting.png")
 
-ansi_art = render_thai("แพ้ = CE+", mode="ansi", pixel_cols=80)
-plain_art = render_thai("แพ้ = CE+", mode="text", pixel_cols=80)
-
-# render_text has no mode parameter. Disable ANSI color for plain text.
-plain = render_text("สวัสดี", use_color=False)
+ansi_art = render_thai("สวัสดี", mode="ansi", palette="amber-crt")
+plain_art = render_text("สวัสดี", use_color=False)
 ```
 
-The public functions are `render_thai`, `render_image`, and `render_text`. `render_thai` selects image, text, or ansi output. `render_image` returns a Pillow RGB image; `render_text` returns a string and takes `use_color` to control ANSI color. Explicit `color_top` and `color_bottom` values take precedence over a named palette.
+`render_image` returns a Pillow RGB image. `render_text` returns a string; set `use_color=False` for plain monochrome output. `render_thai` selects image, text, or ansi mode and forwards supported renderer options. You can also pass `color_top` and `color_bottom` to set custom gradient endpoint colors; explicit colors take precedence over `palette`.
 
-## Rendering architecture
+## Development and environment notes
 
-The CLI in `thaipixel.cli` validates arguments, calls `render_thai`, then writes the result to a file or standard output. `python -m thaipixel` enters through `thaipixel.__main__`; the installed `thaipixel` command is registered in `pyproject.toml`.
-
-Both render paths first create a text mask in `thaipixel.core`. Font selection in `thaipixel.shaping` uses an explicitly supplied `font_path` when provided; otherwise it uses the bundled `thaipixel/fonts/Sarabun-Bold.ttf`. If the requested or bundled font is missing, rendering raises `FileNotFoundError` with guidance. There is no system-font fallback.
-
-When Pillow reports RAQM support, the mask is drawn with Pillow's RAQM layout engine. Otherwise, the HarfBuzz fallback shapes text with `uharfbuzz` and rasterizes glyph IDs with FreeType through `freetype-py`. `shape_text` exposes positioned glyph records, and `render_mask_shaped` draws them into a grayscale mask.
-
-For image output, `render_image` downsamples the mask into a pixel grid, applies the selected palette, optionally applies image glitch effects, then scales the grid to `output_width`. For text and ansi output, `render_text` fits the requested grid width to the terminal, downsamples the mask, and maps each pair of vertical samples to `█`, `▀`, `▄`, or a space. Text mode contains no Thai glyph pixels; ansi mode adds color escape sequences. The `glitch_text` choices are `off`, `rgb`, and `full`. A provided `seed` is passed through to glitch randomness without changing the global random state.
-
-The package also contains `thaipixel.palette` for named colors and `thaipixel.glitch` for image glitch effects. `pixel_cols` is render resolution; `output_width` is final image width.
-
-## Environment and test notes
-
-Environment นี้ทดสอบได้เฉพาะเส้นทาง HarfBuzz fallback (RAQM=False) เท่านั้น เส้นทาง RAQM=True ยังไม่ได้รับการยืนยันบนเครื่องนี้ เพราะ Pillow 13.0.0 จาก wheel มาตรฐานไม่มี RAQM.
-
-Use the same Python environment for installation, commands, and tests. Confirm which checkout is imported with:
+Run the tests from the project checkout with:
 
 ```powershell
-python -c "import thaipixel; print(thaipixel.__file__)"
 python -m pytest tests/ -q
 ```
 
-Known issue: pytest with `-v` currently triggers an internal error in `test_terminal_width_is_clamped`. That test replaces `shutil.get_terminal_size` with a lambda that does not accept the `fallback` keyword. Run pytest with `-q` only until that test issue is fixed.
+Confirm that Python imports this checkout when working with multiple environments:
 
-## Project layout
-
-```text
-thaipixel/
-  __init__.py      Public API and version
-  __main__.py      python -m entry point
-  cli.py           CLI parsing, validation, and output
-  core.py          Mask pipeline and image/text/ansi renderers
-  shaping.py       Bundled font lookup and shaping support
-  palette.py       Named palette resolution
-  glitch.py        Image glitch effects
-  fonts/           bundled Thai fonts and their OFL licenses
-examples/          Usage examples
- tests/             Automated tests
-pyproject.toml      Package metadata and dependencies
+```powershell
+python -c "import thaipixel; print(thaipixel.__file__)"
 ```
+
+In the validation environment for this checkout, Pillow 13.0.0 does not include RAQM. Tests there exercise the HarfBuzz fallback; the RAQM-enabled path has not been confirmed in that environment.
+
+Known test issue in this checkout: a verbose pytest run (`-v`) can trigger an internal error in `test_terminal_width_is_clamped`, whose `shutil.get_terminal_size` mock does not accept the `fallback` keyword. Use `-q` until that test is corrected.
