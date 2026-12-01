@@ -22,9 +22,10 @@ def _render_mask_pillow_raqm(text: str, font_path: str, font_size: int = 400) ->
     return mask
 
 
-def _render_mask(text: str, font_path: Optional[str], font_size: int = 400) -> Image.Image:
+def _render_mask(text: str, font_path: Optional[str], font_size: int = 400,
+                 font_name: str = "sarabun-bold") -> Image.Image:
     from .shaping import find_thai_font, has_raqm, render_mask_shaped
-    resolved = find_thai_font(font_path)
+    resolved = find_thai_font(font_path, font_name)
     if has_raqm():
         return _render_mask_pillow_raqm(text, resolved, font_size)
     try:
@@ -65,13 +66,14 @@ def render_image(text: str, font_path: Optional[str] = None, pixel_cols: int = 1
                  output_width: int = 1200, color_top: Optional[RGBColor] = None,
                  color_bottom: Optional[RGBColor] = None, palette: Optional[str] = None,
                  bg: RGBColor = (0, 0, 0), glitch: float = 0.0,
-                 glitch_slices: int = 8, seed: Optional[int] = None) -> Image.Image:
+                 glitch_slices: int = 8, seed: Optional[int] = None,
+                 font_name: str = "sarabun-bold") -> Image.Image:
     """Render text as a nearest-neighbor scaled RGB image."""
     if output_width <= 0:
         raise ValueError("output_width must be greater than zero")
     from .glitch import apply_glitch
     color_top, color_bottom = resolve_palette(palette, color_top, color_bottom)
-    small, cols, rows = _to_pixel_grid(_render_mask(text, font_path), pixel_cols, 1.0)
+    small, cols, rows = _to_pixel_grid(_render_mask(text, font_path, font_name=font_name), pixel_cols, 1.0)
     image = Image.new("RGB", (cols, rows), bg)
     pixels, coverage = image.load(), small.load()
     for y in range(rows):
@@ -103,7 +105,7 @@ def render_text(text: str, font_path: Optional[str] = None, pixel_cols: int = 80
                 color_top: Optional[RGBColor] = None, color_bottom: Optional[RGBColor] = None,
                 palette: Optional[str] = None, use_color: bool = True,
                 glitch_text: str = "off", glitch_strength: float = 0.5,
-                seed: Optional[int] = None) -> str:
+                seed: Optional[int] = None, font_name: str = "sarabun-bold") -> str:
     """Render text as terminal cells using binary half-block characters."""
     import random
     rng = random if seed is None else random.Random(seed)
@@ -115,7 +117,7 @@ def render_text(text: str, font_path: Optional[str] = None, pixel_cols: int = 80
     if fitted != pixel_cols:
         print(f"clamped pixel-cols {pixel_cols} -> {fitted} to fit terminal", file=sys.stderr)
     color_top, color_bottom = resolve_palette(palette, color_top, color_bottom)
-    small, cols, rows = _to_pixel_grid(_render_mask(text, font_path), fitted)
+    small, cols, rows = _to_pixel_grid(_render_mask(text, font_path, font_name=font_name), fitted)
     pix = small.load()
     grid = _trim_grid([[pix[x, y] for x in range(cols)] for y in range(rows)])
     if not grid or not grid[0]:

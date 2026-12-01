@@ -8,6 +8,7 @@ from typing import Optional, Sequence
 
 from .core import render_thai
 from .palette import PALETTES
+from .shaping import BUNDLED_FONTS
 
 
 def _positive_int(value: str) -> int:
@@ -81,10 +82,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--output-width", type=_positive_int, default=None, help="final image width in pixels (image mode only)")
     parser.add_argument("--output", default=None, help="output image or text path (image default: out.png)")
     parser.add_argument("--palette", type=_palette_name, metavar="NAME", help=palette_help)
+    font_options = parser.add_mutually_exclusive_group()
+    font_options.add_argument("--font", choices=tuple(BUNDLED_FONTS), default="sarabun-bold",
+                              help="bundled Thai font (default: sarabun-bold)")
+    font_options.add_argument("--font-path", default=None,
+                              help="path to a .ttf/.otf font file; overrides the bundled default")
     parser.add_argument("--glitch", type=_non_negative_float, default=0.0)
     parser.add_argument("--seed", type=int, default=None, help="lock glitch randomness for reproducible output")
     parser.add_argument("--glitch-text", default="off", choices=("off", "rgb", "full"))
     args = parser.parse_args(argv)
+    font_options = {"font_name": args.font} if args.font_path is None else {"font_path": args.font_path}
 
     if args.mode in ("text", "ansi") and args.output_width is not None:
         parser.error("โหมดนี้ใช้ --pixel-cols แทน; --output-width ใช้ได้เฉพาะโหมด image")
@@ -92,7 +99,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.mode == "image":
         try:
             image = render_thai(args.text, mode="image", pixel_cols=args.pixel_cols,
-                                output_width=args.output_width or 1200, palette=args.palette, glitch=args.glitch, seed=args.seed)
+                                output_width=args.output_width or 1200, palette=args.palette,
+                                glitch=args.glitch, seed=args.seed, **font_options)
         except (OSError, ValueError, RuntimeError) as error:
             print(f"error: {error}", file=sys.stderr)
             print('Suggestion: install optional shaping support with python -m pip install -e ".[thai-shaping]" and ensure a Thai font is installed.', file=sys.stderr)
@@ -107,7 +115,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     else:
         try:
             rendered = render_thai(args.text, mode=args.mode, pixel_cols=args.pixel_cols,
-                                   palette=args.palette, glitch_text=args.glitch_text, seed=args.seed)
+                                   palette=args.palette, glitch_text=args.glitch_text, seed=args.seed,
+                                   **font_options)
         except (OSError, ValueError, RuntimeError) as error:
             print(f"error: {error}", file=sys.stderr)
             print('Suggestion: install optional support with python -m pip install -e ".[thai-shaping]".', file=sys.stderr)

@@ -1,0 +1,21 @@
+   thaipixel "สวัสดี" --mode text --pixel-cols 20
+   thaipixel "สวัสดี" --mode text --pixel-cols 30
+   thaipixel "สวัสดี" --mode text --pixel-cols 40
+   thaipixel "สวัสดี" --mode text --pixel-cols 80
+   thaipixel "สวัสดี" --mode text --pixel-cols 120
+
+
+   thaipixel "ยินดีต้อนรับสู่ Discord น้องแมวๆ" --mode text --pixel-cols 160
+
+
+
+   thaipixel "ของน้องแมวๆ" --mode text --pixel-cols 40
+   thaipixel "แพ้ = CE+" --mode ansi --pixel-cols 80 --glitch-text off
+   thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
+   thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png
+   thaipixel "สวัสดี" --mode text 
+   thaipixel "สวัสดี" --mode ansi --pixel-cols 120 --palette cyan-yellow
+
+   thaipixel "บ้านแมว" --mode text --pixel-cols 40
+
+   thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png

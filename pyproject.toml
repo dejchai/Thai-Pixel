@@ -21,6 +21,9 @@ thaipixel = "thaipixel.cli:main"
 where = ["."]
 include = ["thaipixel*"]
 
+[tool.setuptools.package-data]
+thaipixel = ["fonts/*.ttf", "fonts/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

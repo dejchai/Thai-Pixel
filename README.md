@@ -10,7 +10,7 @@ Python 3.9 or newer is required. Install the package, test tools, and Thai shapi
 python -m pip install -e ".[test,thai-shaping]"
 ```
 
-The `thai-shaping` extra contains `uharfbuzz` and `freetype-py`. Pillow is the runtime imaging dependency. The project bundles Sarabun Bold at `thaipixel/fonts/Sarabun-Bold.ttf` and its `thaipixel/fonts/OFL.txt` license. This bundled font is the default; Thai-Pixel does not silently fall back to system fonts. You may provide a different font explicitly with `font_path`.
+The `thai-shaping` extra contains `uharfbuzz` and `freetype-py`. Pillow is the runtime imaging dependency. Thai-Pixel bundles Sarabun Bold and Noto Sans Thai, each with its OFL license under `thaipixel/fonts/`. Sarabun Bold remains the default; the program does not silently fall back to system fonts. Select a bundled font with `--font`, or provide a local font file with `--font-path`.
 
 ## Command line
 
@@ -18,8 +18,10 @@ Render an image, terminal art, or a plain text file:
 
 ```powershell
 thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
-thaipixel "แพ้ = CE+" --mode ansi --pixel-cols 80 --glitch-text off
-thaipixel "สวัสดี" --mode text --pixel-cols 64 --output greeting.txt
+thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
+thaipixel "ยินดีต้อนรับสู่ Discord น้องแมวๆ" --mode text --pixel-cols 160
+thaipixel "สวัสดี" --mode image --font noto-sans-thai --output greeting-noto.png
+thaipixel "สวัสดี" --mode image --font-path "C:\Fonts\MyThaiFont.ttf" --output greeting-custom.png
 ```
 
 `--pixel-cols` controls the render grid resolution. `--output-width` sets the final image width and is available only in image mode. Supplying it with text or ansi mode is an error; use `--pixel-cols` for those modes. Text mode writes plain block characters and spaces. ANSI mode includes terminal color escape codes.
@@ -32,12 +34,15 @@ thaipixel "สวัสดี" --mode image --glitch 0.5 --seed 1 --output greet
 
 Run `thaipixel --help` for all options. The module entry point is also available as `python -m thaipixel ...`.
 
+Bundled font choices are `sarabun-bold` (the default) and `noto-sans-thai`. `--font` and `--font-path` cannot be used together. A custom font path must point to a readable `.ttf` or `.otf` file with Thai glyphs.
+
 ## Python API
 
 ```python
 from thaipixel import render_thai, render_text
 
-image = render_thai("แพ้ = CE+", mode="image", pixel_cols=100, output_width=1200)
+image = render_thai("แพ้ = CE+", mode="image", pixel_cols=100, output_width=1200,
+                    font_name="noto-sans-thai")
 image.save("pae.png")
 
 ansi_art = render_thai("แพ้ = CE+", mode="ansi", pixel_cols=80)
@@ -85,7 +90,7 @@ thaipixel/
   shaping.py       Bundled font lookup and shaping support
   palette.py       Named palette resolution
   glitch.py        Image glitch effects
-  fonts/           Sarabun-Bold.ttf and OFL.txt
+  fonts/           bundled Thai fonts and their OFL licenses
 examples/          Usage examples
  tests/             Automated tests
 pyproject.toml      Package metadata and dependencies

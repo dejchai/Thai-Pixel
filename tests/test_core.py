@@ -81,6 +81,15 @@ def test_cli_help_lists_palettes_and_examples(capsys):
     assert "cyan-white" in help_text
     assert "Examples:" in help_text
 
+
+def test_cli_can_select_bundled_noto_sans_thai(capsys):
+    result = main(["สวัสดี", "--mode", "text", "--font", "noto-sans-thai", "--pixel-cols", "40"])
+
+    captured = capsys.readouterr()
+    assert result == 0
+    assert captured.out.strip()
+    assert "error:" not in captured.err
+
 def test_cli_suggests_existing_folder_for_save_error(tmp_path, capsys):
     output = tmp_path / "missing" / "image.png"
     result = main(["text", "--mode", "image", "--output", str(output)])

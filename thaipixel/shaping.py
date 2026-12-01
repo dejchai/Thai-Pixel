@@ -4,25 +4,34 @@ import glob
 from pathlib import Path
 from PIL import Image, features
 
+BUNDLED_FONTS = {
+    "sarabun-bold": "Sarabun-Bold.ttf",
+    "noto-sans-thai": "NotoSansThai.ttf",
+}
+
 def has_raqm() -> bool:
     try:
         return bool(features.check("raqm"))
     except Exception:
         return False
 
-def find_thai_font(font_path=None) -> str:
-    """Return the requested font or the Sarabun Bold bundled with Thai-Pixel."""
+def find_thai_font(font_path=None, font_name="sarabun-bold") -> str:
+    """Return an explicit font path or a named font bundled with Thai-Pixel."""
     if font_path is not None:
         requested = Path(font_path).expanduser()
         if requested.is_file():
             return str(requested.resolve())
         raise FileNotFoundError(f"ไม่พบฟอนต์ที่ระบุ: {font_path}")
 
-    bundled_font = Path(__file__).parent / "fonts" / "Sarabun-Bold.ttf"
+    if font_name not in BUNDLED_FONTS:
+        choices = ", ".join(BUNDLED_FONTS)
+        raise ValueError(f"unknown bundled font {font_name!r}; choose one of: {choices}")
+
+    bundled_font = Path(__file__).parent / "fonts" / BUNDLED_FONTS[font_name]
     if bundled_font.is_file():
         return str(bundled_font.resolve())
     raise FileNotFoundError(
-        "ไม่พบ Sarabun-Bold.ttf ใน thaipixel/fonts/ ให้วางไฟล์ฟอนต์ หรือส่ง font_path"
+        f"ไม่พบไฟล์ฟอนต์ {BUNDLED_FONTS[font_name]} ใน thaipixel/fonts/"
     )
 def _shape(text, font_path, font_size):
     import uharfbuzz as hb
@@ -64,12 +73,18 @@ def render_mask_shaped(text: str, font_path: str, font_size: int = 400) -> Image
     for info, pos in zip(infos, positions):
         face.load_glyph(info.codepoint, freetype.FT_LOAD_RENDER | freetype.FT_LOAD_TARGET_NORMAL)
         slot, bitmap = face.glyph, face.glyph.bitmap
+        w, h, pitch = int(bitmap.width), int(bitmap.rows), int(bitmap.pitch)
+        glyph = None
+        if w and h:
+            # FreeType reuses its glyph slot on the next load_glyph call.
+            # Copy the bitmap now so later glyphs cannot overwrite it.
+            glyph = Image.frombytes("L", (w, h), bytes(bitmap.buffer), "raw", "L", pitch, 1)
         gx, gy = pen_x + int(pos.x_offset), pen_y + int(pos.y_offset)
         left, top = gx + int(slot.bitmap_left) * 64, gy + int(slot.bitmap_top) * 64
-        placements.append((left, top, bitmap))
+        placements.append((left, top, glyph))
         min_x = min(min_x, left)
-        max_x = max(max_x, left + int(bitmap.width) * 64)
-        min_y = min(min_y, top - int(bitmap.rows) * 64)
+        max_x = max(max_x, left + w * 64)
+        min_y = min(min_y, top - h * 64)
         max_y = max(max_y, top)
         pen_x += int(pos.x_advance)
         pen_y += int(pos.y_advance)
@@ -78,11 +93,9 @@ def render_mask_shaped(text: str, font_path: str, font_size: int = 400) -> Image
     height = max(1, (max_y - min_y + 63) // 64 + pad_y * 2)
     mask = Image.new("L", (width, height), 0)
     baseline = pad_y + (max_y + 63) // 64
-    for left, top, bitmap in placements:
-        w, h = int(bitmap.width), int(bitmap.rows)
-        if not w or not h:
+    for left, top, glyph in placements:
+        if glyph is None:
             continue
-        glyph = Image.frombytes("L", (w, h), bytes(bitmap.buffer), "raw", "L", int(bitmap.pitch), 1)
         x, y = pad_x + (left - min(0, min_x)) // 64, baseline - top // 64
         mask.paste(glyph, (x, y), glyph)
     bbox = mask.getbbox()
