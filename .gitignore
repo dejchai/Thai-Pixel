@@ -3,3 +3,21 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Per-user editor configuration
+.vscode/
+
+# Local CLI and QA captures
+*.log
+/greeting.png
+/greeting.txt
+/nato.png
+/out.png
+/pae.png
+/pae.txt
+/pae_wide.png
+/pae_with_shaping.png
+/single_*.png
+/ss*.png
+/test_ascii.png
+/test_thai.png
