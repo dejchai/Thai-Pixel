@@ -16,9 +16,12 @@
    thaipixel "นักเก็ต" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 120  --palette amber-crt
    thaipixel "นักเก็ตสองอัน" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 200  --palette amber-crt > nugget.ansi
    thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+   thaipixel "ซีพียู" --mode ansi --cell-glyphs "cpu" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\2005_iannnnnCPU.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+   thaipixel "ลุยโลด" --mode ansi --cell-glyphs "๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\2005_iannnnnSME.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette unix-green
+   thaipixel "คิดถึงเสมอ" --mode ansi  --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpKhitthuengSamoe.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette unix-green
 
 #Image
-thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png
+thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png2005_iannnnnSME.ttf
 thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
 thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
 python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
