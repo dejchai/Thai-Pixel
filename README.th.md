@@ -118,7 +118,146 @@ thaipixel "THAI PIXEL" --mode banner --banner-font ansi_shadow
 - `--glitch FLOAT` + `--seed INT` สร้างเอฟเฟกต์คลาดเคลื่อนของสี RGB และตัดสไลซ์แนวนอนแบบสุ่มซ้ำได้คงที่ในโหมด `image`
 - `--glitch-text off|rgb|full` เพิ่มเอฟเฟกต์ขอบสี RGB และการสั่นของแถวในโหมด `ansi`
 - `--shadow` + `--shadow-palette NAME` เพิ่มเงาด้านล่างขวา ใช้ได้ทั้งโหมด `image` และ `ansi`/`text`
-- `--cell-glyphs CHARS` ใช้ได้ทั้งในโหมด `text`/`ansi` (แทนที่บล็อก `█▀▄`) และในโหมด `image` (เติมลวดลายตัวอักษรซ้ำลงในรูปทรงตัวหนังสือ)
+- `--cell-glyphs CHARS` เติมลวดลายตัวอักษรซ้ำลงในรูปทรงข้อความในโหมด `image` หรือใช้แทนบล็อก `█▀▄` ในโหมด `ansi`/`text`
+
+> **ข้อควรระวังเรื่อง Cell Glyphs:** อย่าใส่สระผสมหรือวรรณยุกต์ใน `--cell-glyphs` เพราะอาจซ้อนทับหรือทำให้ตำแหน่งเคอร์เซอร์คลาดเคลื่อน ใช้พยัญชนะหรือตัวเลขที่ไม่มีเครื่องหมายผสม เช่น `กทม`, `กขฮ๑` หรือ `cpu` หากต้องการให้เทอร์มินัลจัดคอลัมน์ได้แม่นยำที่สุด ให้ใช้ตัวอักษรความกว้างช่องเดียวเพียง 1 ตัว ทั้งนี้อักษรไทยในโหมด `ansi` อาจแสดงคำเตือนเรื่องการจัดตำแหน่ง เพราะแต่ละฟอนต์เทอร์มินัลวัดความกว้างไม่เหมือนกัน
+
+### 5. ตัวอย่างคำสั่งพร้อมผลลัพธ์ (คัดลอกไปใช้ได้)
+
+ดาวน์โหลดฟอนต์จากลิงก์ที่แสดงเหนือคำสั่ง แล้วบันทึกไว้ตาม path ใน `--font-path` หรือแก้ path ให้ตรงกับตำแหน่งที่บันทึกไฟล์ ลองนำเมาส์ไปวางบนชื่อตัวเลือกด้านล่างเพื่อดูคำอธิบายเพิ่มเติม
+
+#### แบนเนอร์ FIGlet
+
+```powershell
+python -m thaipixel "BUILD OK" --mode banner --banner-font ansi_shadow
+```
+
+ผลลัพธ์:
+
+```text
+██████╗ ██╗   ██╗██╗██╗     ██████╗      ██████╗ ██╗  ██╗
+██╔══██╗██║   ██║██║██║     ██╔══██╗    ██╔═══██╗██║ ██╔╝
+██████╔╝██║   ██║██║██║     ██║  ██║    ██║   ██║█████╔╝
+██╔══██╗██║   ██║██║██║     ██║  ██║    ██║   ██║██╔═██╗
+██████╔╝╚██████╔╝██║███████╗██████╔╝    ╚██████╔╝██║  ██╗
+╚═════╝  ╚═════╝ ╚═╝╚══════╝╚═════╝      ╚═════╝ ╚═╝  ╚═╝
+```
+
+#### ข้อความไทยในเทอร์มินัล พร้อมฟอนต์และลวดลายตัวอักษร
+
+ฟอนต์: [`thaipixel/fonts/TorsilpThaiMai.ttf`](https://www.f0nt.com/release/torsilp-thaimai/ "ดาวน์โหลดฟอนต์ Torsilp ThaiMai")
+
+```powershell
+python -m thaipixel "กรุงเทพ" --mode ansi --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --pixel-cols 100 --palette ice-terminal --shadow --shadow-palette cga --cell-glyphs "กทม"
+```
+
+<details>
+<summary>ดูผลลัพธ์ในเทอร์มินัล (หน้าจอแคบอาจปรับความกว้างพิกเซลให้อัตโนมัติ)</summary>
+
+```text
+           ม          ท                            กทมกท             ก
+  มกทมกทมกทม ░มกทมกทมกท ░     กทมกท    กท   มกทม   กทมกท░░ มก     กทมก ░
+ ทมกทมกทมกท░░ทมกทมกทมก░░░    มกทมกท░░ทมกท░░ มกทมก░มกทมกท░กทมกท░  มกทม░░░
+กทมกทมกทมกท░░ทมกทมกทม░░░     มกทมก░░░ทมกท░░ทมกทมก░มกทมกท░กทมกท░░ มกทม░░
+ ทมกท░░ทมกท░กทมกทมก░░░░   มก  กทมก░░ ทมกท░░  กทมกทมกทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░ มกทมกท░   กทมก░░กทมก░░ ทมกท░░  กทม░ทมกทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░ทมกทมกทม░  กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░  ░ทมกทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░     กทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░     กทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░กทมกทม░░
+ ทมกท░░ทมกท░░  กทมกทมก░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกทมกทมกทมก░
+ ทมกท░░ทมกทม░ มกทมกทมก░░กทมกทมกทมกท░ ทมกทมก มกทมกทม░ทมกท░░ทมกทมกทมกทมก░░
+ ทมกท░░ทมกทม░░ กทมกทมก░░กทมกทมกทมกท░░ทมกทม░░มกทมกทม░ทมกท░░ทมกทมกทมกทมก░░
+ ทมก░░░ทมก░░░░  ทมกท░░░░กทมกทมกทมก░░░ทมกทม░░มกทมกท░░ทม░░░░ทมกทมกทมกท░░░░
+   ░░░   ░░░     มก░░░  กท░กทมก░░░░░   ก░░░░  ░░░░░░  ░░    ก░░░░ม░░░░
+                   ░░     ░░ ░░░░        ░                    ░    ░
+                  กทม
+                   ทมก░
+                   ทมก░░
+                   ทมก░░
+                   ทมก░░
+                    มก░░
+                      ░░
+```
+
+</details>
+
+#### ภาพลายตัวอักษรภายในรูปทรงข้อความ
+
+ฟอนต์: [`thaipixel/fonts/SOV_it.ttf`](https://www.f0nt.com/2026/11/sov_it/ "ดาวน์โหลดฟอนต์ SOV_it")
+
+```powershell
+python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette mono-white --output docs/images/samples/cell-glyph-tidjai.png
+```
+
+<img src="docs/images/samples/cell-glyph-tidjai.png" alt="ข้อความติดใจในรูปทรงพิกเซลที่เติมด้วยลวดลาย กขฮ๑" width="100%" />
+
+#### เอฟเฟกต์เทอร์มินัลด้วยฟอนต์พิกเซล
+
+ฟอนต์: [`thaipixel/fonts/2005_iannnnnCPU.ttf`](https://www.f0nt.com/release/iannnnncpu-2005/ "ดาวน์โหลดฟอนต์ 2005_iannnnnCPU")
+
+```powershell
+python -m thaipixel "ซีพียู" --mode ansi --cell-glyphs "cpu" --font-path "thaipixel/fonts/2005_iannnnnCPU.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+```
+
+<details>
+<summary>ดูผลลัพธ์ในเทอร์มินัล (หน้าจอแคบอาจปรับความกว้างพิกเซลให้อัตโนมัติ)</summary>
+
+```text
+                 ucpuc                   ucpucp
+                 pucpu░░                 pucpuc░░
+      pucpucpucpucpucp░░      pucpucpucpucpucpu░░
+      cpucpucpucpucpuc░░      cpucpucpucpucpucp░░
+      ucpucpucpucpucpu░░      ucpucpucpucpucpuc░░
+      pucpucpucpucpucp░░      pucpucpucpucpucpu░░
+        ░░░░░░░░░░░░░░░░        ░░░░░░░░░░░░░░░░░
+
+puc   pucpu      cpucp   ucpucpuc        cpucpu  ucpucpuc   pucpu
+cpu░░ cpucp░░    ucpuc░░ pucpucpu░░      ucpucp░░pucpucpu░░ cpucp░░
+ucpu░ ucpuc░░    pucpu░░ cpucpucp░░      pucpuc░░cpucpucp░░ ucpuc░░
+pucpucpucpu░░    cpucp░░ ucpucpuc░░      cpucpu░░ucpucpuc░░ pucpu░░
+cpucpucpucp░░    ucpuc░░ pucpucpu░░      ucpucp░░pucpucpu░░ cpucp░░
+ucpucpucpuc░░ pucpucpu░░ cpucpucp░░      pucpuc░░cpucpucp░░ ucpuc░░
+  ░░░░pucpu░░ cpucpu░░░░   pucpuc░░      cpucpu░░ucp░░░░░░░ pucpu░░
+      cpucp░░ ucpucp░░     cpucpu░░      ucpucp░░puc░░      cpucp░░
+      ucpuc░░ pucpucpu     ucpucp░░      pucpuc░░cpucpu     ucpuc░░
+      pucpu░░ cpucpucp░░   pucpuc░░      cpucpu░░ucpucp░░   pucpu░░
+      cpucp░░ ucpucpuc░░   cpucpu░░      ucpucp░░pucpuc░░   cpucp░░
+      ucpuc░░   ░pucpu░░   ucpucp░░ uc   pucpuc░░cpucpu░░   ucpuc░░
+      pucpu░░    cpucp░░   pucpuc░░ pu░░ cpucpu░░ucpucp░░   pucpu░░
+      cpucpucpucpucpuc░░   cpucpucpucpucpucpucp░░pucpucpucpucpucp░░
+      ucpucpucpucpucpu░░   ucpucpucp░░pucpucpuc░░cpucpucpucpucpuc░░
+      pucpucpucpucpucp░░   pucpucpuc░░cpucpucpu░░ucpucpucpucpucpu░░
+      cpucpucpucpucpuc░░   cpucpucpucpucpucpucp░░pucpucpucpucpucp░░
+      ucpucpucpucpucpu░░   ucpucpucp░░pucpucpuc░░cpucpucpucpucpuc░░
+      pucpucpucpucpucp░░   pucpucpuc░░cpucpucpu░░ucpucpucpucpucpu░░
+        ░░░░░░░░░░░░░░░░     ░░░░░░░░░  ░░░░░░░░░  ░░░░░░░░░░░░░░░░
+
+                                                    ucpuc   pucpu
+                                                    pucpu░░ cpucp░░
+                                                    cpucp░░ ucpuc░░
+                                                    ucpucpucpucpu░░
+                                                    pucpucpucpucp░░
+                                                    cpucpucpucpuc░░
+                                                      pucpucpucpu░░
+                                                      cpucpucpucp░░
+                                                      ucpucpucpuc░░
+                                                        ░░░░░░░░░░░
+```
+
+</details>
+
+#### ตัวเลือกที่ปรับแต่งได้
+
+| วางเมาส์บนตัวเลือก | ตัวเลือกและคำอธิบาย |
+|---|---|
+| <abbr title="เลือกรูปแบบผลลัพธ์ที่ต้องการ">`--mode`</abbr> | `image`, `ansi`, `text` หรือ `banner` |
+| <abbr title="เลือกชุดสีไล่เฉดที่มีให้">`--palette`</abbr> | `neon-yellow-pink`, `cyan-white`, `green-purple`, `mono-white`, `unix-green`, `amber-crt`, `cga`, `commodore`, `gameboy` หรือ `ice-terminal` |
+| <abbr title="กำหนดความกว้างของกริดพิกเซล โหมด ansi อาจปรับค่าให้พอดีกับหน้าจอ">`--pixel-cols`</abbr> | จำนวนเต็มบวก ยิ่งมากยิ่งเก็บรายละเอียดได้มาก |
+| <abbr title="ใช้ชุดตัวอักษรซ้ำเป็นลวดลายภายในข้อความ">`--cell-glyphs`</abbr> | ใช้ตัวอักษรหรือตัวเลข หลีกเลี่ยงสระและวรรณยุกต์ และเลือกตัวกว้างช่องเดียวเมื่อใช้ในเทอร์มินัล |
+| <abbr title="โหลดฟอนต์ TrueType หรือ OpenType ที่ดาวน์โหลดมา">`--font-path`</abbr> | path ของไฟล์ `.ttf` หรือ `.otf` ดูลิงก์ดาวน์โหลดฟอนต์ด้านบน |
+| <abbr title="เพิ่มเงาด้านล่างขวา ต้องเปิด --shadow ก่อนจึงเลือกชุดสีเงาได้">`--shadow` / `--shadow-palette`</abbr> | `--shadow` เปิดเงา และเลือกชุดสีใดก็ได้ให้เงาผ่าน `--shadow-palette` |
+| <abbr title="เลือกฟอนต์ FIGlet ในโหมด banner">`--banner-font`</abbr> | ฟอนต์ FIGlet ที่ติดตั้งไว้ เช่น `ansi_shadow` หรือ `slant` |
 
 ---
 
