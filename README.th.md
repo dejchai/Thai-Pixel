@@ -51,23 +51,85 @@
 
 ## การติดตั้ง
 
-ติดตั้งจากซอร์สโค้ดพร้อมตัวจัดรูปอักษรไทย (`thai-shaping`):
+### ติดตั้งบน Windows ด้วย PowerShell
+
+ทำตามขั้นตอนนี้เพื่อติดตั้ง Git และ Python ดาวน์โหลดโปรเจกต์ สร้าง virtual environment และทดลองใช้งาน Thai-Pixel ได้ทันที ต้องใช้ Python 3.9 ขึ้นไป
+
+1. **ติดตั้ง Git และ Python** หากยังไม่มี จากนั้นเปิด PowerShell
+
+2. **สร้างโฟลเดอร์สำหรับโปรเจกต์และดาวน์โหลด Thai-Pixel**
+
+   ```powershell
+   New-Item -ItemType Directory -Force D:\AI-Stack\projects
+   Set-Location D:\AI-Stack\projects
+   git clone https://github.com/dejchai/Thai-Pixel.git
+   Set-Location .\Thai-Pixel
+   ```
+
+   หากไม่มี Git ให้[ดาวน์โหลด ZIP ของโปรเจกต์](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) แล้วแตกไฟล์ จากนั้นเปิด PowerShell ในโฟลเดอร์โปรเจกต์ที่มีไฟล์ `pyproject.toml` และทำต่อจากขั้นตอนที่ 3
+
+3. **ตรวจสอบ Python และสร้าง virtual environment**
+
+   ```powershell
+   py --version
+   py -m venv .venv
+   ```
+
+4. **เปิดใช้งาน virtual environment**
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   หาก PowerShell แจ้งว่าไม่อนุญาตให้รันสคริปต์ ให้ใช้คำสั่งต่อไปนี้ในหน้าต่าง PowerShell เดิม แล้วลองเปิดใช้งานอีกครั้ง:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   `-Scope Process` มีผลเฉพาะหน้าต่าง PowerShell ปัจจุบัน
+
+5. **ตรวจสอบว่าใช้ Python จาก virtual environment**
+
+   ```powershell
+   where.exe python
+   ```
+
+   path แรกควรลงท้ายด้วย `.venv\Scripts\python.exe`
+
+6. **ติดตั้ง Thai-Pixel พร้อมตัวจัดรูปอักษรไทยและโหมดแบนเนอร์**
+
+   ```powershell
+   python -m pip install --upgrade pip
+   python -m pip install -e ".[thai-shaping,banner]"
+   ```
+
+   ไม่ต้องติดตั้ง Pillow แยก เพราะ pip จะติดตั้ง Pillow ซึ่งเป็น dependency ของ Thai-Pixel ให้อัตโนมัติ
+
+7. **ตรวจสอบและทดลองใช้งาน**
+
+   ```powershell
+   python -m thaipixel --help
+   python -m thaipixel "สวัสดี" --mode image --output hello.png
+   ```
+
+   หากคำสั่งสำเร็จ จะได้ไฟล์ `hello.png` ในโฟลเดอร์โปรเจกต์
+
+หากต้องการรันชุดทดสอบ ให้ติดตั้งส่วนเสริม `test` และเรียกใช้ pytest ขณะที่ virtual environment ยังเปิดอยู่:
 
 ```powershell
-python -m pip install -e ".[thai-shaping]"
-```
-
-ตัวเลือกเสริมเพิ่มเติม:
-
-```powershell
-# เพิ่มโหมดแบนเนอร์ FIGlet (--mode banner)
-python -m pip install -e ".[thai-shaping,banner]"
-
-# เพิ่ม pytest สำหรับรันชุดทดสอบ
 python -m pip install -e ".[thai-shaping,banner,test]"
+python -m pytest
 ```
 
-> **หมายเหตุ:** `Pillow>=10.1` จะถูกติดตั้งให้อัตโนมัติ ส่วน `thai-shaping` จะติดตั้ง `uharfbuzz` และ `freetype-py` เพื่อให้ภาษาไทยแสดงสระและวรรณยุกต์ได้ถูกต้องแม้ Pillow ไม่มี `libraqm`
+เมื่อใช้งานเสร็จและต้องการออกจาก virtual environment:
+
+```powershell
+deactivate
+```
+
+> **หมายเหตุ:** ส่วนเสริม `thai-shaping` ติดตั้ง `uharfbuzz` และ `freetype-py` เพื่อช่วยจัดรูปสระและวรรณยุกต์ภาษาไทยในกรณีที่ Pillow ไม่มี `libraqm`
 
 ---
 
