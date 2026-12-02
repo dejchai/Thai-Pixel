@@ -135,6 +135,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## เริ่มต้นใช้งานอย่างรวดเร็ว
 
+Set-Location D:\Thai-Pixel
+.\.venv\Scripts\Activate.ps1
 เรียกใช้งานผ่านคำสั่ง `thaipixel` หรือ `python -m thaipixel`:
 
 ```powershell
