@@ -51,85 +51,77 @@ Where do developers, sysadmins, and creators use **Thai-Pixel**?
 
 ## Installation
 
-### Install on Windows with PowerShell
+Python 3.9 or newer is required. Both installation methods install Pillow automatically; you do not need to install it separately.
 
-Follow these steps to install Git and Python, download the project, create a virtual environment, and try Thai-Pixel. Python 3.9 or newer is required.
+### Option 1: Install directly from GitHub
 
-1. **Install Git and Python** if they are not already installed, then open PowerShell.
-
-2. **Create a project folder and download Thai-Pixel**
-
-   ```powershell
-   New-Item -ItemType Directory -Force D:\AI-Stack\projects
-   Set-Location D:\AI-Stack\projects
-   git clone https://github.com/dejchai/Thai-Pixel.git
-   Set-Location .\Thai-Pixel
-   ```
-
-   If you do not have Git, [download the project ZIP](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) and extract it. Open PowerShell in the project folder containing `pyproject.toml` and continue from step 3.
-
-3. **Check Python and create a virtual environment**
-
-   ```powershell
-   py --version
-   py -m venv .venv
-   ```
-
-4. **Activate the virtual environment**
-
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-   If PowerShell says script execution is disabled, run these commands in the same PowerShell window and try activating again:
-
-   ```powershell
-   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-   `-Scope Process` applies only to the current PowerShell window.
-
-5. **Confirm Python is using the virtual environment**
-
-   ```powershell
-   where.exe python
-   ```
-
-   The first path should end with `.venv\Scripts\python.exe`.
-
-6. **Install Thai-Pixel with Thai shaping and banner support**
-
-   ```powershell
-   python -m pip install --upgrade pip
-   python -m pip install -e ".[thai-shaping,banner]"
-   ```
-
-   You do not need to install Pillow separately; pip installs it automatically as a Thai-Pixel dependency.
-
-7. **Verify the installation and try it**
-
-   ```powershell
-   python -m thaipixel --help
-   python -m thaipixel "สวัสดี" --mode image --output hello.png
-   ```
-
-   If the command succeeds, `hello.png` will be created in the project folder.
-
-To run the test suite, install the additional `test` extra and run pytest while the virtual environment is still active:
+Git must be installed. You do not need to download or extract the repository yourself.
 
 ```powershell
-python -m pip install -e ".[thai-shaping,banner,test]"
-python -m pytest
-```
+# Go to the folder where you want to keep the virtual environment
+New-Item -ItemType Directory -Force D:\Thai-Pixel
+Set-Location D:\Thai-Pixel
 
-When you are finished and want to leave the virtual environment:
+# Create and activate a virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-```powershell
+# Install Thai-Pixel with Thai shaping and banner support
+python -m pip install "thaipixel[thai-shaping,banner] @ git+https://github.com/dejchai/Thai-Pixel.git"
+
+# Test it
+python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+
+# Leave the virtual environment when finished
 deactivate
 ```
 
-> **Note:** The `thai-shaping` extra installs `uharfbuzz` and `freetype-py` to improve Thai vowel and tone-mark shaping when Pillow is built without `libraqm`.
+### Option 2: Download the ZIP and install from the files
+
+1. Download the [project ZIP](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) and extract it into a folder, such as `D:\Thai-Pixel`.
+2. Open PowerShell and run the following commands. Change the path in `Set-Location` to your chosen folder:
+
+   ```powershell
+   # 1. Go to the folder where you want to install the project
+   New-Item -ItemType Directory -Force D:\Thai-Pixel
+   Set-Location D:\Thai-Pixel
+
+   # 2. Create a virtual environment (once)
+   python -m venv .venv
+
+   # 3. Activate the virtual environment
+   .\.venv\Scripts\Activate.ps1
+
+   # 4. Upgrade pip (optional)
+   python -m pip install --upgrade pip
+
+   # 5. Enter the innermost folder containing pyproject.toml
+   # Example structure: D:\Thai-Pixel\Thai-Pixel-main\Thai-Pixel-main\pyproject.toml
+   Set-Location .\Thai-Pixel-main\Thai-Pixel-main
+
+   # Confirm pyproject.toml is in this folder
+   Get-ChildItem .\pyproject.toml
+
+   # 6. Install in editable mode with the required extras
+   python -m pip install -e ".[thai-shaping,banner]"
+
+   # 7. Test it (use python -m instead of running thaipixel.exe directly)
+   python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+
+   # 8. Leave the virtual environment when finished
+   deactivate
+   ```
+
+   The number of folder levels depends on how you extracted the ZIP. If `Get-ChildItem .\pyproject.toml` cannot find the file, you are in the wrong folder. Enter the next nested folder and check again before installing.
+
+If PowerShell blocks `Activate.ps1`, run the following in the same PowerShell window, then try activating again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+`-Scope Process` applies only to the current PowerShell window. The `thai-shaping` extra installs `uharfbuzz` and `freetype-py` to improve Thai vowel and tone-mark shaping when Pillow is built without `libraqm`.
 
 ---
 

@@ -51,85 +51,77 @@
 
 ## การติดตั้ง
 
-### ติดตั้งบน Windows ด้วย PowerShell
+ใช้ Python 3.9 ขึ้นไป ทั้งสองวิธีติดตั้ง Pillow ให้อัตโนมัติ ไม่ต้องติดตั้ง Pillow แยก
 
-ทำตามขั้นตอนนี้เพื่อติดตั้ง Git และ Python ดาวน์โหลดโปรเจกต์ สร้าง virtual environment และทดลองใช้งาน Thai-Pixel ได้ทันที ต้องใช้ Python 3.9 ขึ้นไป
+### ทางเลือกที่ 1: ติดตั้งจาก GitHub โดยตรง
 
-1. **ติดตั้ง Git และ Python** หากยังไม่มี จากนั้นเปิด PowerShell
-
-2. **สร้างโฟลเดอร์สำหรับโปรเจกต์และดาวน์โหลด Thai-Pixel**
-
-   ```powershell
-   New-Item -ItemType Directory -Force D:\AI-Stack\projects
-   Set-Location D:\AI-Stack\projects
-   git clone https://github.com/dejchai/Thai-Pixel.git
-   Set-Location .\Thai-Pixel
-   ```
-
-   หากไม่มี Git ให้[ดาวน์โหลด ZIP ของโปรเจกต์](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) แล้วแตกไฟล์ จากนั้นเปิด PowerShell ในโฟลเดอร์โปรเจกต์ที่มีไฟล์ `pyproject.toml` และทำต่อจากขั้นตอนที่ 3
-
-3. **ตรวจสอบ Python และสร้าง virtual environment**
-
-   ```powershell
-   py --version
-   py -m venv .venv
-   ```
-
-4. **เปิดใช้งาน virtual environment**
-
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-   หาก PowerShell แจ้งว่าไม่อนุญาตให้รันสคริปต์ ให้ใช้คำสั่งต่อไปนี้ในหน้าต่าง PowerShell เดิม แล้วลองเปิดใช้งานอีกครั้ง:
-
-   ```powershell
-   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-   `-Scope Process` มีผลเฉพาะหน้าต่าง PowerShell ปัจจุบัน
-
-5. **ตรวจสอบว่าใช้ Python จาก virtual environment**
-
-   ```powershell
-   where.exe python
-   ```
-
-   path แรกควรลงท้ายด้วย `.venv\Scripts\python.exe`
-
-6. **ติดตั้ง Thai-Pixel พร้อมตัวจัดรูปอักษรไทยและโหมดแบนเนอร์**
-
-   ```powershell
-   python -m pip install --upgrade pip
-   python -m pip install -e ".[thai-shaping,banner]"
-   ```
-
-   ไม่ต้องติดตั้ง Pillow แยก เพราะ pip จะติดตั้ง Pillow ซึ่งเป็น dependency ของ Thai-Pixel ให้อัตโนมัติ
-
-7. **ตรวจสอบและทดลองใช้งาน**
-
-   ```powershell
-   python -m thaipixel --help
-   python -m thaipixel "สวัสดี" --mode image --output hello.png
-   ```
-
-   หากคำสั่งสำเร็จ จะได้ไฟล์ `hello.png` ในโฟลเดอร์โปรเจกต์
-
-หากต้องการรันชุดทดสอบ ให้ติดตั้งส่วนเสริม `test` และเรียกใช้ pytest ขณะที่ virtual environment ยังเปิดอยู่:
+วิธีนี้ต้องติดตั้ง Git ไว้ในเครื่องก่อน และไม่ต้องดาวน์โหลดหรือแตกไฟล์ repository เอง
 
 ```powershell
-python -m pip install -e ".[thai-shaping,banner,test]"
-python -m pytest
-```
+# ไปยังโฟลเดอร์ที่ต้องการเก็บ virtual environment
+New-Item -ItemType Directory -Force D:\Thai-Pixel
+Set-Location D:\Thai-Pixel
 
-เมื่อใช้งานเสร็จและต้องการออกจาก virtual environment:
+# สร้างและเปิดใช้ virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-```powershell
+# ติดตั้ง Thai-Pixel พร้อมตัวจัดรูปอักษรไทยและโหมดแบนเนอร์
+python -m pip install "thaipixel[thai-shaping,banner] @ git+https://github.com/dejchai/Thai-Pixel.git"
+
+# ทดสอบใช้งาน
+python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+
+# ออกจาก virtual environment เมื่อใช้งานเสร็จ
 deactivate
 ```
 
-> **หมายเหตุ:** ส่วนเสริม `thai-shaping` ติดตั้ง `uharfbuzz` และ `freetype-py` เพื่อช่วยจัดรูปสระและวรรณยุกต์ภาษาไทยในกรณีที่ Pillow ไม่มี `libraqm`
+### ทางเลือกที่ 2: ดาวน์โหลด ZIP แล้วติดตั้งจากไฟล์
+
+1. ดาวน์โหลด [ไฟล์ ZIP ของโปรเจกต์](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) แล้วแตกไฟล์ไว้ในโฟลเดอร์ที่ต้องการ เช่น `D:\Thai-Pixel`
+2. เปิด PowerShell แล้วทำตามคำสั่งต่อไปนี้ โดยเปลี่ยน path ใน `Set-Location` ให้ตรงกับโฟลเดอร์ของคุณ:
+
+   ```powershell
+   # 1. เข้าโฟลเดอร์ที่ต้องการติดตั้ง
+   New-Item -ItemType Directory -Force D:\Thai-Pixel
+   Set-Location D:\Thai-Pixel
+
+   # 2. สร้าง virtual environment (ทำครั้งเดียว)
+   python -m venv .venv
+
+   # 3. เปิด virtual environment
+   .\.venv\Scripts\Activate.ps1
+
+   # 4. อัปเกรด pip (ถ้าต้องการ)
+   python -m pip install --upgrade pip
+
+   # 5. เข้าโฟลเดอร์ชั้นในสุดที่มี pyproject.toml
+   # ตัวอย่างโครงสร้าง: D:\Thai-Pixel\Thai-Pixel-main\Thai-Pixel-main\pyproject.toml
+   Set-Location .\Thai-Pixel-main\Thai-Pixel-main
+
+   # ตรวจสอบว่ามี pyproject.toml ในโฟลเดอร์นี้
+   Get-ChildItem .\pyproject.toml
+
+   # 6. ติดตั้งแบบ editable พร้อม extras
+   python -m pip install -e ".[thai-shaping,banner]"
+
+   # 7. ทดสอบใช้งาน (ใช้ python -m แทน thaipixel.exe)
+   python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+
+   # 8. ออกจาก virtual environment เมื่อใช้งานเสร็จ
+   deactivate
+   ```
+
+   จำนวนชั้นของโฟลเดอร์ขึ้นอยู่กับวิธีแตก ZIP หาก `Get-ChildItem .\pyproject.toml` หาไฟล์ไม่พบ แสดงว่ายังอยู่ผิดโฟลเดอร์ ให้เข้าไปอีกชั้นแล้วตรวจใหม่ก่อนรันคำสั่งติดตั้ง
+
+หาก PowerShell บล็อกการเปิดใช้งาน `Activate.ps1` ให้รันคำสั่งต่อไปนี้ในหน้าต่าง PowerShell เดิม แล้วลอง activate อีกครั้ง:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+`-Scope Process` มีผลเฉพาะหน้าต่าง PowerShell ปัจจุบัน ส่วน `thai-shaping` จะติดตั้ง `uharfbuzz` และ `freetype-py` เพื่อช่วยจัดรูปสระและวรรณยุกต์ภาษาไทยเมื่อ Pillow ไม่มี `libraqm`
 
 ---
 
