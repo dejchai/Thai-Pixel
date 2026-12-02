@@ -134,18 +134,32 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ---
 
 ## เริ่มต้นใช้งานอย่างรวดเร็ว
+
+เปิด PowerShell ในโฟลเดอร์ติดตั้ง แล้วเปิดใช้งาน virtual environment:
+
 ```powershell
 Set-Location D:\Thai-Pixel
 .\.venv\Scripts\Activate.ps1
+```
+
+รันคำสั่งผ่าน `thaipixel`:
+
+```powershell
 thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
 ```
-สามารถเรียกใช้งานได้ทั้งสองแบบ: `thaipixel` (หากติดตั้ง script ใน PATH แล้ว) หรือ `python -m thaipixel` (เทียบเท่ากัน เหมาะสำหรับกรณีที่ PATH ยังไม่ถูกตั้งค่า):
+
+หรือเรียกผ่าน Python module:
+
+```powershell
+python -m thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
+```
+
+ทั้งสองคำสั่งทำงานเหมือนกัน หากเรียก `thaipixel` ไม่ได้ ให้ใช้ `python -m thaipixel`
 
 ```powershell
 thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
 thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
 thaipixel "สวัสดี" --mode text --pixel-cols 80
-thaipixel "THAI PIXEL" --mode banner --banner-font ansi_shadow
 ```
 
 ค่าเริ่มต้นของ `--mode` คือ `ansi` โหมด `image` จะบันทึกเป็น `out.png` โดยอัตโนมัติ ส่วน `text` และ `ansi` จะแสดงผลออกหน้าจอ (หรือบันทึกลงไฟล์ UTF-8 เมื่อระบุ `--output`)
