@@ -94,6 +94,7 @@ def test_cli_help_lists_palettes_and_examples(capsys):
     assert exit_info.value.code == 0
     assert "cyan-white" in help_text
     assert "Examples:" in help_text
+    assert 'thaipixel "แพ้ = ชนะ" --mode text --glitch-text rgb --font noto-sans-thai --cell-glyphs "x"' in help_text
 
 
 def test_cli_can_select_bundled_noto_sans_thai(capsys):

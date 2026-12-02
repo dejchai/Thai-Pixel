@@ -135,7 +135,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         description="Render Thai text as pixel art for images or terminal output.",
         epilog=('Examples:\n'
                 '  thaipixel "แพ้ = ชนะ" --mode image --palette cyan-white --output pae.png\n'
-                '  thaipixel "แพ้ = ชนะ" --mode ansi --glitch-text rgb'),
+                '  thaipixel "แพ้ = ชนะ" --mode ansi --glitch-text rgb\n'
+                '  thaipixel "แพ้ = ชนะ" --mode text --glitch-text rgb --font noto-sans-thai --cell-glyphs "x"'),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("text", help='Thai text, for example "แพ้ = ชนะ"')
