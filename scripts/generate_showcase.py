@@ -230,59 +230,141 @@ def draw_badge(draw: ImageDraw.ImageDraw, x: int, y: int, text: str, bg, fg=(10,
 # 1. Hero Animated Banner (docs/images/hero-banner.gif)
 # ------------------------------------------------------------------------------
 def build_hero_banner():
-    W, H = 1200, 400
+    W, H = 1200, 440
     slides = [
-        ("สวัสดี GitHub", "neon-yellow-pink", 0.0, False, None, 'thaipixel "สวัสดี GitHub" --mode image --palette neon-yellow-pink'),
-        ("ระบบพร้อมลุย", "unix-green", 0.0, True, "cyan-white", 'thaipixel "ระบบพร้อมลุย" --mode ansi --palette unix-green --shadow'),
-        ("แพ้ = CE+", "cyan-white", 0.35, False, None, 'thaipixel "แพ้ = CE+" --mode image --palette cyan-white --glitch 0.35'),
-        ("Thai-Pixel", "amber-crt", 0.0, True, "green-purple", 'thaipixel "Thai-Pixel" --mode image --palette amber-crt --shadow'),
+        (
+            "image",
+            "สวัสดี GitHub",
+            None,
+            "Sarabun-Bold · IMAGE 140 cols",
+            140,
+            "neon-yellow-pink",
+            "cga",
+            'thaipixel "สวัสดี GitHub" --mode image --pixel-cols 140 --palette neon-yellow-pink --shadow --shadow-palette cga',
+        ),
+        (
+            "ansi",
+            "คิดถึงเสมอ",
+            "TorsilpKhitthuengSamoe.ttf",
+            "Torsilp Khitthueng Samoe · ANSI 120 cols",
+            120,
+            "gameboy",
+            "unix-green",
+            'thaipixel "คิดถึงเสมอ" --mode ansi --font-path ".../TorsilpKhitthuengSamoe.ttf" --pixel-cols 120 --palette gameboy --shadow --shadow-palette unix-green',
+        ),
+        (
+            "image",
+            "อนาคตในอดีต",
+            "FC Retrofit [Non-commercial].ttf",
+            "FC Retrofit · IMAGE 120 cols",
+            120,
+            "ice-terminal",
+            "commodore",
+            'thaipixel "อนาคตในอดีต" --mode image --font-path ".../FC Retrofit [Non-commercial].ttf" --pixel-cols 120 --palette ice-terminal --shadow --shadow-palette commodore',
+        ),
+        (
+            "image",
+            "นักเก็ต",
+            "MN Nugget.otf",
+            "MN Nugget · IMAGE 130 cols",
+            130,
+            "amber-crt",
+            "neon-yellow-pink",
+            'thaipixel "นักเก็ต" --mode image --font-path ".../MN Nugget.otf" --pixel-cols 130 --palette amber-crt --shadow --shadow-palette neon-yellow-pink',
+        ),
+        (
+            "ansi",
+            "กรุงเทพ",
+            "TorsilpThaiMai.ttf",
+            "Torsilp ThaiMai · ANSI 120 cols",
+            120,
+            "cyan-white",
+            "commodore",
+            'thaipixel "กรุงเทพ" --mode ansi --font-path ".../TorsilpThaiMai.ttf" --pixel-cols 120 --palette cyan-white --shadow --shadow-palette commodore',
+        ),
+        (
+            "ansi",
+            "ลุยโลด",
+            "2005_iannnnnSME.ttf",
+            "2005_iannnnnSME · ANSI 120 cols",
+            120,
+            "unix-green",
+            "cyan-white",
+            'thaipixel "ลุยโลด" --mode ansi --font-path ".../2005_iannnnnSME.ttf" --pixel-cols 120 --palette unix-green --shadow --shadow-palette cyan-white',
+        ),
     ]
-    frames = []
-    durations = []
 
-    def make_hero_frame(word, palette, glitch, shadow, shadow_pal, cmd, seed=1, glitch_burst=False):
+    def make_hero_frame(mode, word, font_file, badge_label, cols, palette, shadow_pal, cmd):
         img = Image.new("RGB", (W, H), BG_DARK)
         draw = ImageDraw.Draw(img)
         # Subtle grid
         for gx in range(0, W, 40):
-            draw.line((gx, 0, gx, H), fill=(18, 26, 38), width=1)
+            draw.line((gx, 0, gx, H), fill=(17, 25, 36), width=1)
         for gy in range(0, H, 40):
-            draw.line((0, gy, W, gy), fill=(18, 26, 38), width=1)
+            draw.line((0, gy, W, gy), fill=(17, 25, 36), width=1)
         draw.rounded_rectangle((16, 16, W - 16, H - 16), radius=18, outline=CARD_BORDER, width=2)
 
         # Header pills
-        nx = draw_badge(draw, 36, 32, "THAI-PIXEL", ACCENT_GREEN)
-        nx = draw_badge(draw, nx, 32, "PNG · ANSI · TEXT · BANNER", (32, 46, 66), fg=TEXT_PRIMARY)
-        draw_badge(draw, W - 210, 32, "SHAPED BY HARFBUZZ", (28, 40, 56), fg=ACCENT_CYAN)
+        nx = draw_badge(draw, 36, 30, "THAI-PIXEL", ACCENT_GREEN)
+        draw_badge(draw, nx, 30, "PNG · ANSI · TEXT · BANNER", (32, 46, 66), fg=TEXT_PRIMARY)
 
-        art = render_image(
-            word,
-            pixel_cols=110,
-            output_width=920,
-            palette=palette,
-            bg=BG_DARK,
-            glitch=0.75 if glitch_burst else glitch,
-            seed=seed,
-            shadow=shadow,
-            shadow_palette=shadow_pal,
-        )
-        fitted = fit_into_box(art, W - 100, 215, bg=BG_DARK)
+        font_badge_font = mono_font(13, bold=True)
+        fb_w = int(round(draw.textlength(badge_label, font=font_badge_font))) + 24
+        draw_badge(draw, W - fb_w - 36, 30, badge_label, (28, 40, 56), fg=ACCENT_CYAN, font_obj=font_badge_font)
+
+        fp = str(FONTS_DIR / font_file) if font_file else None
+        if mode == "image":
+            art = render_image(
+                word,
+                font_path=fp,
+                pixel_cols=cols,
+                output_width=1100,
+                palette=palette,
+                bg=BG_DARK,
+                shadow=True,
+                shadow_palette=shadow_pal,
+            )
+        else:
+            rendered = render_text(
+                word,
+                font_path=fp,
+                pixel_cols=cols,
+                palette=palette,
+                use_color=True,
+                shadow=True,
+                shadow_palette=shadow_pal,
+            )
+            art = render_terminal_surface(rendered, cell_w=9, cell_h=18, bg=BG_DARK, pad=6)
+
+        fitted = fit_into_box(art, W - 100, 260, bg=BG_DARK)
         img.paste(fitted, (50, 82))
 
-        # Bottom command bar
-        draw.rounded_rectangle((36, H - 72, W - 36, H - 28), radius=10, fill=(18, 25, 35), outline=CARD_BORDER, width=1)
-        draw_mixed_text(draw, (54, H - 59), f"$ {cmd}", 16, ACCENT_GREEN)
+        # Bottom command bar (auto-size font so long commands never clip)
+        draw.rounded_rectangle((36, H - 70, W - 36, H - 28), radius=10, fill=(18, 25, 35), outline=CARD_BORDER, width=1)
+        cmd_str = f"$ {cmd}"
+        cmd_size = 14
+        while cmd_size > 10:
+            est_w = sum(
+                draw.textlength(run, font=(ui_font(cmd_size) if "\u0e00" <= run[0] <= "\u0e7f" else mono_font(cmd_size)))
+                for run in re.findall(r"[\u0e00-\u0e7f]+|[^\u0e00-\u0e7f]+", cmd_str)
+            )
+            if est_w <= W - 108:
+                break
+            cmd_size -= 1
+        y_cmd = H - 49 - cmd_size // 2
+        draw_mixed_text(draw, (54, y_cmd), cmd_str, cmd_size, ACCENT_GREEN)
         return img
 
-    for idx, (word, pal, gl, sh, sh_pal, cmd) in enumerate(slides):
-        # Hold main frame
-        frames.append(make_hero_frame(word, pal, gl, sh, sh_pal, cmd, seed=idx + 1, glitch_burst=False))
-        durations.append(1600)
-        # Quick 2-frame glitch transition
-        frames.append(make_hero_frame(word, pal, gl, sh, sh_pal, cmd, seed=idx + 11, glitch_burst=True))
-        durations.append(110)
-        frames.append(make_hero_frame(word, pal, gl, sh, sh_pal, cmd, seed=idx + 22, glitch_burst=True))
-        durations.append(90)
+    key_frames = [make_hero_frame(*slide) for slide in slides]
+    frames = []
+    durations = []
+    for i, cur in enumerate(key_frames):
+        nxt = key_frames[(i + 1) % len(key_frames)]
+        frames.append(cur)
+        durations.append(1850)
+        for step in (0.25, 0.55, 0.82):
+            frames.append(Image.blend(cur, nxt, step))
+            durations.append(65)
 
     out_path = DOCS_IMAGES / "hero-banner.gif"
     frames[0].save(
