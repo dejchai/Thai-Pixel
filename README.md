@@ -78,8 +78,7 @@ deactivate
 
 ### Option 2: Download the ZIP and install from the files
 
-1. Download the [project ZIP](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip) and extract it into a folder, such as `D:\Thai-Pixel`.
-2. Open PowerShell and run the following commands. Change the path in `Set-Location` to your chosen folder:
+1. Open PowerShell and create the installation folder. If you want to use another path, update `D:\Thai-Pixel` in the commands:
 
    ```powershell
    # 1. Go to the folder where you want to install the project
@@ -94,25 +93,34 @@ deactivate
 
    # 4. Upgrade pip (optional)
    python -m pip install --upgrade pip
+   ```
 
-   # 5. Enter the innermost folder containing pyproject.toml
-   # Example structure: D:\Thai-Pixel\Thai-Pixel-main\Thai-Pixel-main\pyproject.toml
+2. Download the [project ZIP](https://github.com/dejchai/Thai-Pixel/archive/refs/heads/main.zip). When the download finishes, open your Downloads folder, right-click `Thai-Pixel-main.zip`, and select **Extract All...**. Set the destination to `D:\Thai-Pixel`, the folder created in step 1, then click **Extract**.
+
+3. Return to PowerShell, which should still be in `D:\Thai-Pixel`, and enter the innermost folder containing `pyproject.toml`. For example, the extracted folder structure may be `D:\Thai-Pixel\Thai-Pixel-main\Thai-Pixel-main\pyproject.toml`:
+
+   ```powershell
+   # Example when Thai-Pixel-main is nested two levels deep
    Set-Location .\Thai-Pixel-main\Thai-Pixel-main
 
    # Confirm pyproject.toml is in this folder
    Get-ChildItem .\pyproject.toml
-
-   # 6. Install in editable mode with the required extras
-   python -m pip install -e ".[thai-shaping,banner]"
-
-   # 7. Test it (use python -m instead of running thaipixel.exe directly)
-   python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
-
-   # 8. Leave the virtual environment when finished
-   deactivate
    ```
 
-   The number of folder levels depends on how you extracted the ZIP. If `Get-ChildItem .\pyproject.toml` cannot find the file, you are in the wrong folder. Enter the next nested folder and check again before installing.
+   If your folder contains only one `Thai-Pixel-main` directory, use `Set-Location .\Thai-Pixel-main` instead. If the check cannot find `pyproject.toml`, you are in the wrong folder; enter the next nested folder and check again before installing.
+
+4. After confirming `pyproject.toml` is present, install and test from that folder:
+
+   ```powershell
+   # Install in editable mode with the required extras
+   python -m pip install -e ".[thai-shaping,banner]"
+
+   # Test it (use python -m instead of running thaipixel.exe directly)
+   python -m thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+
+   # Leave the virtual environment when finished
+   deactivate
+   ```
 
 If PowerShell blocks `Activate.ps1`, run the following in the same PowerShell window, then try activating again:
 
