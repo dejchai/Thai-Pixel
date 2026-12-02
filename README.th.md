@@ -134,10 +134,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ---
 
 ## เริ่มต้นใช้งานอย่างรวดเร็ว
-
+```powershell
 Set-Location D:\Thai-Pixel
 .\.venv\Scripts\Activate.ps1
-เรียกใช้งานผ่านคำสั่ง `thaipixel` หรือ `python -m thaipixel`:
+thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
+```
+สามารถเรียกใช้งานได้ทั้งสองแบบ: `thaipixel` (หากติดตั้ง script ใน PATH แล้ว) หรือ `python -m thaipixel` (เทียบเท่ากัน เหมาะสำหรับกรณีที่ PATH ยังไม่ถูกตั้งค่า):
 
 ```powershell
 thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
