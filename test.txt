@@ -72,10 +72,10 @@ thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --fon
 thaipixel "กรุงเทพ" --mode text --cell-glyphs "กทม" --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --pixel-cols 100
 thaipixel "ไม่มี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "thaipixel/fonts/SOV_Maimee.ttf" --pixel-cols 100
 python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette mono-white --output docs/images/samples/cell-glyph-tidjai.png
-python -m thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette amber-crt --output docs/images/samples/cell-glyph-it.png
+python -m thaipixel "อิฐ" --mode image --cell-glyphs "ทดสอบ" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette amber-crt --output docs/images/samples/cell-glyph-it.png
 
 # Safe & Plain ANSI Modes (--safe, --plain, --no-ansi)
-thaipixel "ปลอดภัย" --mode ansi --safe --pixel-cols 80 --cell-glyphs "ก่"
+thaipixel "ปลอดภัย" --mode ansi --safe --pixel-cols 80 --cell-glyphs "g"
 thaipixel "ไม่มีสี" --mode ansi --plain --pixel-cols 80
 thaipixel "ไม่มีสี" --mode ansi --no-ansi --pixel-cols 80
 
@@ -101,7 +101,7 @@ thaipixel "คิดถึงเสมอ" --mode ansi --font-path "thaipixel/fo
 thaipixel "คิดถึงเสมอ" --mode image --font-path "thaipixel/fonts/TorsilpKhitthuengSamoe.ttf" --palette neon-yellow-pink --pixel-cols 110 --output-width 1200 --output docs/images/samples/font-torsilp-khitthueng.png
 
 thaipixel "ไม่มี" --mode image --font-path "thaipixel/fonts/SOV_Maimee.ttf" --palette cga --pixel-cols 110 --output-width 1200 --output docs/images/samples/font-sov-maimee.png
-thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "thaipixel/fonts/SOV_it.ttf" --palette mono-white --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-sov-it.png
+thaipixel "อิฐ" --mode image --cell-glyphs "ทดสอบ" --font-path "thaipixel/fonts/SOV_it.ttf" --palette mono-white --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-sov-it.png
 
 thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "thaipixel/fonts/padthaiDemo.ttf" --pixel-cols 100 --palette unix-green
 thaipixel "ผัดไทย" --mode image --font-path "thaipixel/fonts/padthaiDemo.ttf" --palette ice-terminal --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-padthai.png

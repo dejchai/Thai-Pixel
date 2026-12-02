@@ -706,7 +706,7 @@ def build_effects_showcase():
         render_text("ผัดไทย", font_path=str(FONTS_DIR / "padthaiDemo.ttf"), pixel_cols=80, palette="gameboy", cell_glyphs="ผดไทย", allow_combining_glyphs=True, shadow=True, shadow_palette="neon-yellow-pink"),
         cell_w=10, cell_h=18,
     )
-    p5 = render_image("อิฐ", font_path=str(FONTS_DIR / "SOV_it.ttf"), pixel_cols=120, output_width=560, palette="amber-crt", cell_glyphs="อิฐ", bg=BG_DARK)
+    p5 = render_image("อิฐ", font_path=str(FONTS_DIR / "SOV_it.ttf"), pixel_cols=120, output_width=560, palette="amber-crt", cell_glyphs="ทดสอบ", bg=BG_DARK)
     p6 = render_terminal_surface(render_text("กรุงเทพ", font_path=str(FONTS_DIR / "TorsilpThaiMai.ttf"), pixel_cols=82, cell_glyphs="กทม", use_color=False), cell_w=10, cell_h=18)
 
     cards = [
@@ -714,7 +714,7 @@ def build_effects_showcase():
         ("Terminal Glitch (full)", "--mode ansi --glitch-text full --seed 9", p2, TERM_BG),
         ("Image Drop Shadow + Shadow Palette", "--shadow --shadow-palette green-purple", p3, BG_DARK),
         ("ANSI Shadow + Thai Cell Glyphs", '--cell-glyphs "ผดไทย" --shadow --shadow-palette neon-yellow-pink', p4, TERM_BG),
-        ("Image Texture via --cell-glyphs", '--mode image --cell-glyphs "อิฐ" --palette amber-crt', p5, BG_DARK),
+        ("Image Texture via --cell-glyphs", '--mode image --cell-glyphs "ทดสอบ" --palette amber-crt', p5, BG_DARK),
         ("Plain Text Custom Cell Glyphs", '--mode text --cell-glyphs "กทม"', p6, TERM_BG),
     ]
     cw, ch = 595, 195
@@ -740,7 +740,7 @@ def build_fonts_gallery():
         ("Torsilp ThaiMai", "Free (Personal/Comm) · Torsilp", "กรุงเทพ", "amber-crt", "TorsilpThaiMai.ttf", '--font-path ".../TorsilpThaiMai.ttf"', None),
         ("Torsilp Khitthueng Samoe", "Free (Personal/Comm) · Torsilp", "คิดถึงเสมอ", "neon-yellow-pink", "TorsilpKhitthuengSamoe.ttf", '--font-path ".../TorsilpKhitthuengSamoe.ttf"', None),
         ("SOV_Maimee", "SIL OFL · uvSOV", "ไม่มี", "cga", "SOV_Maimee.ttf", '--font-path ".../SOV_Maimee.ttf"', None),
-        ("SOV_it", "SIL OFL · uvSOV", "อิฐ", "mono-white", "SOV_it.ttf", '--font-path ".../SOV_it.ttf" --cell-glyphs "อิฐ"', "อิฐ"),
+        ("SOV_it", "SIL OFL · uvSOV", "อิฐ", "mono-white", "SOV_it.ttf", '--font-path ".../SOV_it.ttf" --cell-glyphs "ทดสอบ"', "ทดสอบ"),
         ("LMF Padthai (Demo)", "Free Personal Demo · First", "ผัดไทย", "ice-terminal", "padthaiDemo.ttf", '--font-path ".../padthaiDemo.ttf"', None),
         ("MN Nugget", "Free Personal · MANEE MEEFONT", "นักเก็ต", "green-purple", "MN Nugget.otf", '--font-path ".../MN Nugget.otf"', None),
         ("MN Nugget Italic", "Free Personal · MANEE MEEFONT", "นักเก็ตเอียง", "commodore", "MN Nugget Italic.otf", '--font-path ".../MN Nugget Italic.otf"', None),
