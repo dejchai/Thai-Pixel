@@ -145,13 +145,13 @@ Set-Location D:\Thai-Pixel
 รันคำสั่งผ่าน `thaipixel`:
 
 ```powershell
-thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
+thaipixel "System Ready!" --mode banner --banner-font ansi_shadow
 ```
 
 หรือเรียกผ่าน Python module:
 
 ```powershell
-python -m thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
+python -m thaipixel "System Ready!" --mode banner --banner-font ansi_shadow
 ```
 
 ทั้งสองคำสั่งทำงานเหมือนกัน หากเรียก `thaipixel` ไม่ได้ ให้ใช้ `python -m thaipixel`
@@ -416,7 +416,7 @@ plain_art = render_text("สวัสดี", use_color=False, pixel_cols=60)
 
 # 3. กำหนดสีไล่เฉดเอง (ทับ palette) และใส่ลายตัวอักษร
 custom = render_image(
-    "แพ้ = CE+",
+    "แพ้ = ชนะ",
     color_top=(0, 255, 180),
     color_bottom=(120, 80, 255),
     bg=(10, 14, 20),

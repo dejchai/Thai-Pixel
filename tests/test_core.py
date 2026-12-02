@@ -6,13 +6,13 @@ from thaipixel.cli import main
 
 
 def test_image_has_requested_width():
-    image = render_thai("แพ้ = CE+", mode="image", pixel_cols=50, output_width=500)
+    image = render_thai("แพ้ = ชนะ", mode="image", pixel_cols=50, output_width=500)
     assert isinstance(image, Image.Image)
     assert image.size[0] == 500
 
 
 def test_plain_text_contains_only_blocks_and_spaces():
-    text = render_thai("แพ้ = CE+", mode="text", pixel_cols=60)
+    text = render_thai("แพ้ = ชนะ", mode="text", pixel_cols=60)
     assert isinstance(text, str)
     assert set(text.replace("\n", "")) <= set("█▀▄ ")
 
@@ -32,8 +32,8 @@ def test_cell_glyphs_reject_combining_marks():
 
 
 def test_more_pixel_columns_increase_vertical_detail():
-    narrow = render_thai("แพ้ = CE+", mode="text", pixel_cols=40)
-    wide = render_thai("แพ้ = CE+", mode="text", pixel_cols=80)
+    narrow = render_thai("แพ้ = ชนะ", mode="text", pixel_cols=40)
+    wide = render_thai("แพ้ = ชนะ", mode="text", pixel_cols=80)
     assert len(wide.splitlines()) > len(narrow.splitlines())
 
 
@@ -134,7 +134,7 @@ def test_cli_rejects_output_width_in_text_mode(tmp_path):
 def test_terminal_width_is_clamped(monkeypatch, capsys):
     import thaipixel.core as core
     monkeypatch.setattr(core.shutil, "get_terminal_size", lambda: type("Terminal", (), {"columns": 40})())
-    rendered = render_thai("แพ้ = CE+", mode="text", pixel_cols=80)
+    rendered = render_thai("แพ้ = ชนะ", mode="text", pixel_cols=80)
     assert all(len(line) <= 38 for line in rendered.splitlines())
     assert "clamped pixel-cols 80 -> 38 to fit terminal" in capsys.readouterr().err
 

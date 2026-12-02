@@ -23,7 +23,7 @@ thaipixel "ห้องนั่งเล่น" --mode text --pixel-cols 100
 
 # Influencer / Streamer / GitHub Profile Banner
 thaipixel "สตรีมสด" --mode image --palette neon-yellow-pink --pixel-cols 120 --output-width 1200 --glitch 0.35 --seed 7 --shadow --shadow-palette cga --output docs/images/samples/stream-live.png
-thaipixel "แพ้ = CE+" --mode image --palette cyan-white --pixel-cols 100 --output-width 1200 --output docs/images/samples/pae.png
+thaipixel "แพ้ = ชนะ" --mode image --palette cyan-white --pixel-cols 100 --output-width 1200 --output docs/images/samples/pae.png
 
 # ------------------------------------------------------------------------------
 # 2. Pixel Grid Resolution (--pixel-cols) & Plain Text Mode (--mode text)

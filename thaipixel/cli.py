@@ -123,7 +123,7 @@ class HelpfulArgumentParser(argparse.ArgumentParser):
                 if match:
                     self._print_message(f"Suggestion: did you mean {match[0]}?\n", sys.stderr)
         if "required: text" in message:
-            self._print_message('Suggestion: add the text to render, for example: thaipixel "แพ้ = CE+" --mode ansi\n', sys.stderr)
+            self._print_message('Suggestion: add the text to render, for example: thaipixel "แพ้ = ชนะ" --mode ansi\n', sys.stderr)
         self._print_message("Suggestion: run 'thaipixel --help' to see options and examples.\n", sys.stderr)
         self.exit(2)
 
@@ -134,11 +134,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         prog="thaipixel",
         description="Render Thai text as pixel art for images or terminal output.",
         epilog=('Examples:\n'
-                '  thaipixel "แพ้ = CE+" --mode image --palette cyan-white --output pae.png\n'
-                '  thaipixel "แพ้ = CE+" --mode ansi --glitch-text rgb'),
+                '  thaipixel "แพ้ = ชนะ" --mode image --palette cyan-white --output pae.png\n'
+                '  thaipixel "แพ้ = ชนะ" --mode ansi --glitch-text rgb'),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("text", help='Thai text, for example "แพ้ = CE+"')
+    parser.add_argument("text", help='Thai text, for example "แพ้ = ชนะ"')
     parser.add_argument("--mode", default="ansi", choices=("image", "text", "ansi", "banner"))
     parser.add_argument("--pixel-cols", type=_positive_int, default=80)
     parser.add_argument("--banner-font", default="ansi_shadow",
