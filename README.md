@@ -19,7 +19,7 @@
 
 ## Why Thai-Pixel?
 
-Most ASCII/pixel text generators break Thai script because combining vowels and tone marks (like `สวัสดี`, `แพ้`, `กิ๊`) float away or collide without OpenType shaping. **Thai-Pixel** shapes Thai text properly via `uharfbuzz` + `freetype-py` (or Pillow RAQM when available), then renders it cleanly as:
+Most ASCII/pixel text generators break Thai script because combining vowels and tone marks (like `สวัสดี`, `แก้`, `หลุด`) float away or collide without OpenType shaping. **Thai-Pixel** shapes Thai text properly via `uharfbuzz` + `freetype-py` (or Pillow RAQM when available), then renders it cleanly as:
 
 - **High-res Pixel PNGs** (`--mode image`) with gradients, shadows, glitch shaders, and custom glyph textures
 - **24-bit ANSI Terminal Art** (`--mode ansi`) with half-block pixels (`█▀▄`), drop shadows, and cursor-safety guards
@@ -120,7 +120,146 @@ Choose any of the 10 retro-terminal gradient palettes:
 - `--glitch FLOAT` + `--seed INT` creates reproducible RGB channel shifts and horizontal slice glitches in `image` mode.
 - `--glitch-text off|rgb|full` adds terminal edge aberration and row jitter in `ansi` mode.
 - `--shadow` + `--shadow-palette NAME` adds a drop shadow in both `image` and `ansi`/`text` modes.
-- `--cell-glyphs CHARS` works in **both** `text`/`ansi` modes (replacing `█▀▄` cells) and `image` mode (clipping a repeating character texture inside the rendered silhouette).
+- `--cell-glyphs CHARS` fills the rendered silhouette with a repeating character pattern in `image` mode, or replaces `█▀▄` cells in `ansi`/`text` modes.
+
+> **Cell glyph tip:** Do not use Thai vowel marks or tone marks in `--cell-glyphs`; combining marks can overlap or shift in terminal output. Use base consonants or digits without marks (for example, `กทม`, `กขฮ๑`, or `cpu`). For the most reliable terminal alignment, use one single-width character. Thai glyphs in `ansi` mode may still trigger a cursor-alignment warning because terminal fonts do not all measure them consistently.
+
+### 5. Copyable Command Showcase
+
+These examples show the command and its output. For external fonts, download them from the linked font page and save them at the path used by `--font-path` (or update that path to where you saved the file). Hover over the option names below for quick explanations.
+
+#### FIGlet banner
+
+```powershell
+python -m thaipixel "BUILD OK" --mode banner --banner-font ansi_shadow
+```
+
+Output:
+
+```text
+██████╗ ██╗   ██╗██╗██╗     ██████╗      ██████╗ ██╗  ██╗
+██╔══██╗██║   ██║██║██║     ██╔══██╗    ██╔═══██╗██║ ██╔╝
+██████╔╝██║   ██║██║██║     ██║  ██║    ██║   ██║█████╔╝
+██╔══██╗██║   ██║██║██║     ██║  ██║    ██║   ██║██╔═██╗
+██████╔╝╚██████╔╝██║███████╗██████╔╝    ╚██████╔╝██║  ██╗
+╚═════╝  ╚═════╝ ╚═╝╚══════╝╚═════╝      ╚═════╝ ╚═╝  ╚═╝
+```
+
+#### Thai terminal art with a custom font and glyph pattern
+
+Font path: [`thaipixel/fonts/TorsilpThaiMai.ttf`](https://www.f0nt.com/release/torsilp-thaimai/ "Download Torsilp ThaiMai")
+
+```powershell
+python -m thaipixel "กรุงเทพ" --mode ansi --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --pixel-cols 100 --palette ice-terminal --shadow --shadow-palette cga --cell-glyphs "กทม"
+```
+
+<details>
+<summary>Show terminal output (a narrow terminal may clamp the pixel width)</summary>
+
+```text
+           ม          ท                            กทมกท             ก
+  มกทมกทมกทม ░มกทมกทมกท ░     กทมกท    กท   มกทม   กทมกท░░ มก     กทมก ░
+ ทมกทมกทมกท░░ทมกทมกทมก░░░    มกทมกท░░ทมกท░░ มกทมก░มกทมกท░กทมกท░  มกทม░░░
+กทมกทมกทมกท░░ทมกทมกทม░░░     มกทมก░░░ทมกท░░ทมกทมก░มกทมกท░กทมกท░░ มกทม░░
+ ทมกท░░ทมกท░กทมกทมก░░░░   มก  กทมก░░ ทมกท░░  กทมกทมกทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░ มกทมกท░   กทมก░░กทมก░░ ทมกท░░  กทม░ทมกทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░ทมกทมกทม░  กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░  ░ทมกทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░     กทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░░ มกทม░░
+ ทมกท░░ทมกท░░     กทม░░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกท░กทมกทม░░
+ ทมกท░░ทมกท░░  กทมกทมก░ กทมก░░กทมก░░ ทมกท░░ มกทมกทม░ทมกท░░ทมกทมกทมกทมก░
+ ทมกท░░ทมกทม░ มกทมกทมก░░กทมกทมกทมกท░ ทมกทมก มกทมกทม░ทมกท░░ทมกทมกทมกทมก░░
+ ทมกท░░ทมกทม░░ กทมกทมก░░กทมกทมกทมกท░░ทมกทม░░มกทมกทม░ทมกท░░ทมกทมกทมกทมก░░
+ ทมก░░░ทมก░░░░  ทมกท░░░░กทมกทมกทมก░░░ทมกทม░░มกทมกท░░ทม░░░░ทมกทมกทมกท░░░░
+   ░░░   ░░░     มก░░░  กท░กทมก░░░░░   ก░░░░  ░░░░░░  ░░    ก░░░░ม░░░░
+                   ░░     ░░ ░░░░        ░                    ░    ░
+                  กทม
+                   ทมก░
+                   ทมก░░
+                   ทมก░░
+                   ทมก░░
+                    มก░░
+                      ░░
+```
+
+</details>
+
+#### Image texture made from cell glyphs
+
+Font path: [`thaipixel/fonts/SOV_it.ttf`](https://www.f0nt.com/2026/11/sov_it/ "Download SOV_it")
+
+```powershell
+python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette mono-white --output docs/images/samples/cell-glyph-tidjai.png
+```
+
+<img src="docs/images/samples/cell-glyph-tidjai.png" alt="Thai text ติดใจ rendered as a pixel silhouette filled with the กขฮ๑ glyph pattern" width="100%" />
+
+#### Pixel-font terminal effect
+
+Font path: [`thaipixel/fonts/2005_iannnnnCPU.ttf`](https://www.f0nt.com/release/iannnnncpu-2005/ "Download 2005_iannnnnCPU")
+
+```powershell
+python -m thaipixel "ซีพียู" --mode ansi --cell-glyphs "cpu" --font-path "thaipixel/fonts/2005_iannnnnCPU.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+```
+
+<details>
+<summary>Show terminal output (a narrow terminal may clamp the pixel width)</summary>
+
+```text
+                 ucpuc                   ucpucp
+                 pucpu░░                 pucpuc░░
+      pucpucpucpucpucp░░      pucpucpucpucpucpu░░
+      cpucpucpucpucpuc░░      cpucpucpucpucpucp░░
+      ucpucpucpucpucpu░░      ucpucpucpucpucpuc░░
+      pucpucpucpucpucp░░      pucpucpucpucpucpu░░
+        ░░░░░░░░░░░░░░░░        ░░░░░░░░░░░░░░░░░
+
+puc   pucpu      cpucp   ucpucpuc        cpucpu  ucpucpuc   pucpu
+cpu░░ cpucp░░    ucpuc░░ pucpucpu░░      ucpucp░░pucpucpu░░ cpucp░░
+ucpu░ ucpuc░░    pucpu░░ cpucpucp░░      pucpuc░░cpucpucp░░ ucpuc░░
+pucpucpucpu░░    cpucp░░ ucpucpuc░░      cpucpu░░ucpucpuc░░ pucpu░░
+cpucpucpucp░░    ucpuc░░ pucpucpu░░      ucpucp░░pucpucpu░░ cpucp░░
+ucpucpucpuc░░ pucpucpu░░ cpucpucp░░      pucpuc░░cpucpucp░░ ucpuc░░
+  ░░░░pucpu░░ cpucpu░░░░   pucpuc░░      cpucpu░░ucp░░░░░░░ pucpu░░
+      cpucp░░ ucpucp░░     cpucpu░░      ucpucp░░puc░░      cpucp░░
+      ucpuc░░ pucpucpu     ucpucp░░      pucpuc░░cpucpu     ucpuc░░
+      pucpu░░ cpucpucp░░   pucpuc░░      cpucpu░░ucpucp░░   pucpu░░
+      cpucp░░ ucpucpuc░░   cpucpu░░      ucpucp░░pucpuc░░   cpucp░░
+      ucpuc░░   ░pucpu░░   ucpucp░░ uc   pucpuc░░cpucpu░░   ucpuc░░
+      pucpu░░    cpucp░░   pucpuc░░ pu░░ cpucpu░░ucpucp░░   pucpu░░
+      cpucpucpucpucpuc░░   cpucpucpucpucpucpucp░░pucpucpucpucpucp░░
+      ucpucpucpucpucpu░░   ucpucpucpucpucpucpuc░░cpucpucpucpucpuc░░
+      pucpucpucpucpucp░░   pucpucpucpucpucpucpu░░ucpucpucpucpucpu░░
+      cpucpucpucpucpuc░░   cpucpucpucpucpucpucp░░pucpucpucpucpucp░░
+      ucpucpucpucpucpu░░   ucpucpucp░░pucpucpuc░░cpucpucpucpucpuc░░
+      pucpucpucpucpucp░░   pucpucpuc░░cpucpucpu░░ucpucpucpucpucpu░░
+        ░░░░░░░░░░░░░░░░     ░░░░░░░░░  ░░░░░░░░░  ░░░░░░░░░░░░░░░░
+
+                                                    ucpuc   pucpu
+                                                    pucpu░░ cpucp░░
+                                                    cpucp░░ ucpuc░░
+                                                    ucpucpucpucpu░░
+                                                    pucpucpucpucp░░
+                                                    cpucpucpucpuc░░
+                                                      pucpucpucpu░░
+                                                      cpucpucpucp░░
+                                                      ucpucpucpuc░░
+                                                        ░░░░░░░░░░░
+```
+
+</details>
+
+#### What can I customize?
+
+| Hover over | Choices and what it controls |
+|---|---|
+| <abbr title="Select the kind of output to create.">`--mode`</abbr> | `image`, `ansi`, `text`, or `banner` |
+| <abbr title="Choose one of the built-in color gradients.">`--palette`</abbr> | `neon-yellow-pink`, `cyan-white`, `green-purple`, `mono-white`, `unix-green`, `amber-crt`, `cga`, `commodore`, `gameboy`, or `ice-terminal` |
+| <abbr title="Set the pixel grid width. ANSI output may be clamped to fit your terminal.">`--pixel-cols`</abbr> | Any positive integer; larger values preserve more detail |
+| <abbr title="Use a repeating character pattern inside the text silhouette or in terminal cells.">`--cell-glyphs`</abbr> | Letters or digits; avoid vowels/diacritics and prefer a single-width character for terminal alignment |
+| <abbr title="Load a downloaded TrueType or OpenType font file.">`--font-path`</abbr> | A path to a `.ttf` or `.otf` file; see the linked font downloads above |
+| <abbr title="Add a down-right shadow; a shadow palette only works when this flag is present.">`--shadow` / `--shadow-palette`</abbr> | `--shadow` enables the effect; choose any palette for `--shadow-palette` |
+| <abbr title="Choose the FIGlet font used by banner mode.">`--banner-font`</abbr> | Any installed FIGlet font, such as `ansi_shadow` or `slant` |
 
 ---
 
@@ -182,7 +321,7 @@ To respect font creators' licenses and redistribution terms, **only `Sarabun-Bol
 | `--palette NAME` | `neon-yellow-pink` | `image`, `ansi`, `text` | Built-in gradient palette (`10` options) |
 | `--font NAME` | `sarabun-bold` | `image`, `ansi`, `text` | Bundled font: `sarabun-bold` or `noto-sans-thai` |
 | `--font-path PATH` | `None` | `image`, `ansi`, `text` | Path to a custom `.ttf` or `.otf` font file (mutually exclusive with `--font`) |
-| `--cell-glyphs CHARS` | `None` | `image`, `ansi`, `text` | Repeating glyph pattern (`█▀▄` replacement in terminal, silhouette texture in `image`) |
+| `--cell-glyphs CHARS` | `None` | `image`, `ansi`, `text` | Repeating glyph pattern (`█▀▄` replacement in terminal, silhouette texture in `image`); avoid Thai vowel/tone marks |
 | `--shadow` | `False` | `image`, `ansi`, `text` | Add a down-right drop shadow |
 | `--shadow-palette NAME` | `None` | `image`, `ansi`, `text` | Gradient palette for the shadow (requires `--shadow`) |
 | `--glitch FLOAT` | `0.0` | `image` | Image RGB shift &amp; slice glitch strength |
@@ -198,7 +337,7 @@ To respect font creators' licenses and redistribution terms, **only `Sarabun-Bol
 
 - ANSI mode emits 24-bit color codes only when stdout is an interactive ANSI-capable TTY (such as Windows Terminal with `WT_SESSION` or Unix `TERM`). Piped/redirected stdout and `--output` files receive clean plain UTF-8 text.
 - `--pixel-cols` in ANSI mode is automatically clamped to `terminal_width - 2` (plus shadow reserve) with a warning on `stderr`.
-- Passing Thai or combining marks in `--cell-glyphs` triggers a cursor-safety warning in ANSI mode; prefer single-width non-combining glyphs (or use `--safe`) when maximum terminal alignment is critical.
+- Thai characters or combining marks in `--cell-glyphs` trigger a cursor-safety warning in ANSI mode; prefer a single-width, non-combining glyph (or use `--safe`) when maximum terminal alignment is critical.
 - Monospace terminal fonts keep block columns aligned; proportional chat clients may wrap or shift blocks slightly.
 
 </details>
