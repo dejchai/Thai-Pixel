@@ -135,7 +135,13 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## Quick Start
 
-Run with `thaipixel` or `python -m thaipixel`:
+```powershell
+Set-Location D:\Thai-Pixel
+.\.venv\Scripts\Activate.ps1
+thaipixel "ระบบพร้อม" --mode banner --banner-font ansi_shadow
+```
+
+You can run Thai-Pixel with either `thaipixel` (if the script is on your PATH) or `python -m thaipixel` (equivalent and useful if PATH is not set):
 
 ```powershell
 thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
