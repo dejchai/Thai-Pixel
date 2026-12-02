@@ -1,33 +1,126 @@
-   thaipixel "สวัสดี" --mode text --pixel-cols 20
-   thaipixel "สวัสดี" --mode text --pixel-cols 30
-   thaipixel "สวัสดี" --mode text --pixel-cols 40
-   thaipixel "สวัสดี" --mode text --pixel-cols 80
-   thaipixel "สวัสดี" --mode text --pixel-cols 120
+# ==============================================================================
+# Thai-Pixel Command Showcase & Option Coverage (Relative Paths)
+# Run from the repository root: D:\AI-Stack\projects\Thai-Pixel (or your clone)
+# ==============================================================================
 
+# ------------------------------------------------------------------------------
+# 1. Real-World Use Cases (Unix, Router/Server, Raspberry Pi, Discord, Creator)
+# ------------------------------------------------------------------------------
 
-   thaipixel "ยินดีต้อนรับสู่ Discord น้องแมวๆ" --mode text --pixel-cols 160
-   thaipixel "รักแล้วเด้อ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SM pixxa.ttf"
-   thaipixel "อนาคตในอดีต" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\FC Retrofit [Non-commercial].ttf" --pixel-cols 120
-   thaipixel "กรุงเทพ" --mode text --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
-   thaipixel "กรุงเทพ" --mode text --cell-glyphs "กทม" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpThaiMai.ttf" --pixel-cols 100
-   thaipixel "ไม่มี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_Maimee.ttf" --pixel-cols 100
-   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette unix-green
-   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette gameboy
-   thaipixel "นักเก็ต" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 120  --palette amber-crt
-   thaipixel "นักเก็ตสองอัน" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 200  --palette amber-crt > nugget.ansi
-   thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette gameboy --shadow --shadow-palette neon-yellow-pink
-   thaipixel "ซีพียู" --mode ansi --cell-glyphs "cpu" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\2005_iannnnnCPU.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette neon-yellow-pink
-   thaipixel "ลุยโลด" --mode ansi --cell-glyphs "๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\2005_iannnnnSME.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette unix-green
-   thaipixel "คิดถึงเสมอ" --mode ansi  --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\TorsilpKhitthuengSamoe.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette unix-green
+# Unix / Linux Terminal MOTD (~/.bashrc / ~/.zshrc / fastfetch header)
+thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --pixel-cols 90
 
-#Image
-thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output greeting.png2005_iannnnnSME.ttf
-thaipixel "นาโต้" --mode image --font noto-sans-thai --output nato.png
-thaipixel "แพ้ = CE+" --mode image --pixel-cols 100 --output-width 1200 --palette cyan-white --output pae.png
-python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
-python -m thaipixel "นักเก็ต" --mode image --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 120 --output Nugget.png --palette green-purple
-python -m thaipixel "ผัดไทย" --mode image --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\padthaiDemo.ttf" --pixel-cols 100 --palette ice-terminal --output padthai.png
-python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
-python -m thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\SOV_it.ttf" --pixel-cols 120 --output it.png --palette mono-white
+# Network Device / Router / Server SSH Login Warning Banner
+thaipixel "เซิร์ฟเวอร์-01" --mode ansi --palette amber-crt --pixel-cols 100 --shadow --shadow-palette mono-white
+thaipixel "ROUTER-BKK-01" --mode banner --banner-font ansi_shadow --banner-width 100
 
-thaipixel "นักเก็ตสองอัน" --mode ansi --cell-glyphs "นกเกต" --font-path "D:\Data\Projects\Thai-Pixel\thaipixel\fonts\MN Nugget.otf" --pixel-cols 200  --palette amber-crt
+# Raspberry Pi / Homelab Status Header
+thaipixel "พายน้อย v5" --mode ansi --palette gameboy --pixel-cols 90 --shadow --shadow-palette unix-green
+
+# Discord Server Welcome Banner & Channel Art
+thaipixel "ยินดีต้อนรับสู่ Discord" --mode image --palette cyan-white --pixel-cols 140 --output-width 1200 --shadow --output docs/images/samples/discord-welcome.png
+thaipixel "ห้องนั่งเล่น" --mode text --pixel-cols 100
+
+# Influencer / Streamer / GitHub Profile Banner
+thaipixel "สตรีมสด" --mode image --palette neon-yellow-pink --pixel-cols 120 --output-width 1200 --glitch 0.35 --seed 7 --shadow --shadow-palette cga --output docs/images/samples/stream-live.png
+thaipixel "แพ้ = CE+" --mode image --palette cyan-white --pixel-cols 100 --output-width 1200 --output docs/images/samples/pae.png
+
+# ------------------------------------------------------------------------------
+# 2. Pixel Grid Resolution (--pixel-cols) & Plain Text Mode (--mode text)
+# ------------------------------------------------------------------------------
+
+thaipixel "สวัสดี" --mode text --pixel-cols 20
+thaipixel "สวัสดี" --mode text --pixel-cols 30
+thaipixel "สวัสดี" --mode text --pixel-cols 40
+thaipixel "สวัสดี" --mode text --pixel-cols 80
+thaipixel "สวัสดี" --mode text --pixel-cols 120
+thaipixel "สวัสดีเทอร์มินัล" --mode text --pixel-cols 120 --output docs/images/samples/terminal-greeting.txt
+
+# ------------------------------------------------------------------------------
+# 3. All 10 Built-in Color Palettes (--palette)
+# ------------------------------------------------------------------------------
+
+thaipixel "สวัสดี" --mode image --palette neon-yellow-pink --output-width 1000 --output docs/images/samples/pal-neon-yellow-pink.png
+thaipixel "สวัสดี" --mode image --palette cyan-white --output-width 1000 --output docs/images/samples/pal-cyan-white.png
+thaipixel "สวัสดี" --mode image --palette green-purple --output-width 1000 --output docs/images/samples/pal-green-purple.png
+thaipixel "สวัสดี" --mode image --palette mono-white --output-width 1000 --output docs/images/samples/pal-mono-white.png
+thaipixel "สวัสดี" --mode image --palette unix-green --output-width 1000 --output docs/images/samples/pal-unix-green.png
+thaipixel "สวัสดี" --mode image --palette amber-crt --output-width 1000 --output docs/images/samples/pal-amber-crt.png
+thaipixel "สวัสดี" --mode image --palette cga --output-width 1000 --output docs/images/samples/pal-cga.png
+thaipixel "สวัสดี" --mode image --palette commodore --output-width 1000 --output docs/images/samples/pal-commodore.png
+thaipixel "สวัสดี" --mode image --palette gameboy --output-width 1000 --output docs/images/samples/pal-gameboy.png
+thaipixel "สวัสดี" --mode image --palette ice-terminal --output-width 1000 --output docs/images/samples/pal-ice-terminal.png
+
+# ------------------------------------------------------------------------------
+# 4. Effects, Shadows, Cell Glyphs & Safety Flags
+# ------------------------------------------------------------------------------
+
+# Image Glitch + Reproducible Seed
+thaipixel "สวัสดี" --mode image --glitch 0.1 --seed 1 --output docs/images/samples/glitch-mild.png
+thaipixel "เกมโอเวอร์" --mode image --palette neon-yellow-pink --glitch 0.55 --seed 42 --output-width 1200 --output docs/images/samples/glitch-heavy.png
+
+# Terminal Glitch (--glitch-text off | rgb | full) + Seed
+thaipixel "พร้อมลุย" --mode ansi --palette cyan-white --pixel-cols 80 --glitch-text off
+thaipixel "พร้อมลุย" --mode ansi --palette cyan-white --pixel-cols 80 --glitch-text rgb
+thaipixel "พร้อมลุย" --mode ansi --palette cyan-white --pixel-cols 80 --glitch-text full --seed 9
+
+# Drop Shadow (--shadow & --shadow-palette) in Image & ANSI modes
+thaipixel "สายลับ 007" --mode image --palette ice-terminal --shadow --shadow-palette green-purple --output-width 1200 --output docs/images/samples/shadow-image.png
+thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "thaipixel/fonts/padthaiDemo.ttf" --pixel-cols 100 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+
+# Cell Glyphs (--cell-glyphs) in Terminal & Image modes
+thaipixel "กรุงเทพ" --mode text --cell-glyphs "กทม" --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --pixel-cols 100
+thaipixel "ไม่มี" --mode text --cell-glyphs "๑๒๓๔๕๖๗๘๙" --font-path "thaipixel/fonts/SOV_Maimee.ttf" --pixel-cols 100
+python -m thaipixel "ติดใจ" --mode image --cell-glyphs "กขฮ๑" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette mono-white --output docs/images/samples/cell-glyph-tidjai.png
+python -m thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "thaipixel/fonts/SOV_it.ttf" --pixel-cols 120 --palette amber-crt --output docs/images/samples/cell-glyph-it.png
+
+# Safe & Plain ANSI Modes (--safe, --plain, --no-ansi)
+thaipixel "ปลอดภัย" --mode ansi --safe --pixel-cols 80 --cell-glyphs "ก่"
+thaipixel "ไม่มีสี" --mode ansi --plain --pixel-cols 80
+thaipixel "ไม่มีสี" --mode ansi --no-ansi --pixel-cols 80
+
+# ------------------------------------------------------------------------------
+# 5. Complete Font Showcase (All 13 Fonts in thaipixel/fonts/)
+# ------------------------------------------------------------------------------
+
+# Bundled Open-Source Fonts (--font)
+thaipixel "สวัสดี" --mode image --font sarabun-bold --palette unix-green --output-width 1200 --output docs/images/samples/font-sarabun-bold.png
+thaipixel "นาโต้" --mode image --font noto-sans-thai --palette cyan-white --output-width 1200 --output docs/images/samples/font-noto-sans-thai.png
+
+# External Community & Designer Fonts (--font-path)
+thaipixel "รักแล้วเด้อ" --mode text --font-path "thaipixel/fonts/SM pixxa.ttf" --pixel-cols 90
+thaipixel "รักแล้วเด้อ" --mode image --font-path "thaipixel/fonts/SM pixxa.ttf" --palette commodore --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-sm-pixxa.png
+
+thaipixel "อนาคตในอดีต" --mode text --font-path "thaipixel/fonts/FC Retrofit [Non-commercial].ttf" --pixel-cols 120
+thaipixel "อนาคตในอดีต" --mode image --font-path "thaipixel/fonts/FC Retrofit [Non-commercial].ttf" --palette ice-terminal --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-fc-retrofit.png
+
+thaipixel "กรุงเทพ" --mode text --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --pixel-cols 100
+thaipixel "กรุงเทพ" --mode image --font-path "thaipixel/fonts/TorsilpThaiMai.ttf" --palette amber-crt --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-torsilp-thaimai.png
+
+thaipixel "คิดถึงเสมอ" --mode ansi --font-path "thaipixel/fonts/TorsilpKhitthuengSamoe.ttf" --pixel-cols 90 --palette gameboy --shadow --shadow-palette unix-green
+thaipixel "คิดถึงเสมอ" --mode image --font-path "thaipixel/fonts/TorsilpKhitthuengSamoe.ttf" --palette neon-yellow-pink --pixel-cols 110 --output-width 1200 --output docs/images/samples/font-torsilp-khitthueng.png
+
+thaipixel "ไม่มี" --mode image --font-path "thaipixel/fonts/SOV_Maimee.ttf" --palette cga --pixel-cols 110 --output-width 1200 --output docs/images/samples/font-sov-maimee.png
+thaipixel "อิฐ" --mode image --cell-glyphs "อิฐ" --font-path "thaipixel/fonts/SOV_it.ttf" --palette mono-white --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-sov-it.png
+
+thaipixel "ผัดไทย" --mode ansi --cell-glyphs "ผดไทย" --font-path "thaipixel/fonts/padthaiDemo.ttf" --pixel-cols 100 --palette unix-green
+thaipixel "ผัดไทย" --mode image --font-path "thaipixel/fonts/padthaiDemo.ttf" --palette ice-terminal --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-padthai.png
+
+thaipixel "นักเก็ต" --mode ansi --cell-glyphs "นกเกต" --font-path "thaipixel/fonts/MN Nugget.otf" --pixel-cols 120 --palette amber-crt
+thaipixel "นักเก็ต" --mode image --font-path "thaipixel/fonts/MN Nugget.otf" --palette green-purple --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-mn-nugget.png
+
+thaipixel "นักเก็ตเอียง" --mode ansi --font-path "thaipixel/fonts/MN Nugget Italic.otf" --pixel-cols 120 --palette neon-yellow-pink
+thaipixel "นักเก็ตเอียง" --mode image --font-path "thaipixel/fonts/MN Nugget Italic.otf" --palette commodore --pixel-cols 120 --output-width 1200 --output docs/images/samples/font-mn-nugget-italic.png
+
+thaipixel "ซีพียู" --mode ansi --cell-glyphs "cpu" --font-path "thaipixel/fonts/2005_iannnnnCPU.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette neon-yellow-pink
+thaipixel "ซีพียู" --mode image --font-path "thaipixel/fonts/2005_iannnnnCPU.ttf" --palette unix-green --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-iannnnn-cpu.png
+
+thaipixel "ลุยโลด" --mode ansi --cell-glyphs "๑" --font-path "thaipixel/fonts/2005_iannnnnSME.ttf" --pixel-cols 80 --palette gameboy --shadow --shadow-palette unix-green
+thaipixel "ลุยโลด" --mode image --font-path "thaipixel/fonts/2005_iannnnnSME.ttf" --palette cyan-white --pixel-cols 100 --output-width 1200 --output docs/images/samples/font-iannnnn-sme.png
+
+# ------------------------------------------------------------------------------
+# 6. FIGlet Banner Mode (--mode banner)
+# ------------------------------------------------------------------------------
+
+thaipixel "THAI PIXEL" --mode banner --banner-font ansi_shadow --banner-width 100
+thaipixel "SERVER 01" --mode banner --banner-font slant --banner-width 80 --output docs/images/samples/banner-server.txt

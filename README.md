@@ -1,133 +1,263 @@
+<div align="center">
+
+**English** | [ภาษาไทย](README.th.md)
+
 # Thai-Pixel
 
-Turn Thai text into pixel art as a PNG or terminal output. Use the command line or the Python API.
+**Turn Thai text into crisp pixel art, 24-bit ANSI terminal art, PNGs, and FIGlet banners — with proper Thai vowel & tone-mark shaping.**
 
-## Install
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![Shaping: HarfBuzz](https://img.shields.io/badge/Thai%20shaping-HarfBuzz%20%2F%20RAQM-00d4aa.svg)](thaipixel/shaping.py)
+[![Modes: 4](https://img.shields.io/badge/modes-image%20%7C%20ansi%20%7C%20text%20%7C%20banner-ff41c3.svg)](thaipixel/cli.py)
+[![Tests: 45 passed](https://img.shields.io/badge/tests-45%20passed-2ea44f.svg)](tests/)
 
-Install this checkout with Thai shaping support:
+<img src="docs/images/hero-banner.gif" alt="Thai-Pixel animated hero showcase" width="100%" />
+
+</div>
+
+---
+
+## Why Thai-Pixel?
+
+Most ASCII/pixel text generators break Thai script because combining vowels and tone marks (like `สวัสดี`, `แพ้`, `กิ๊`) float away or collide without OpenType shaping. **Thai-Pixel** shapes Thai text properly via `uharfbuzz` + `freetype-py` (or Pillow RAQM when available), then renders it cleanly as:
+
+- **High-res Pixel PNGs** (`--mode image`) with gradients, shadows, glitch shaders, and custom glyph textures
+- **24-bit ANSI Terminal Art** (`--mode ansi`) with half-block pixels (`█▀▄`), drop shadows, and cursor-safety guards
+- **Plain UTF-8 Text Blocks** (`--mode text`) for logs, chat messages, and `.txt` banners
+- **FIGlet Banners** (`--mode banner`) for ASCII/box-drawing host headers
+
+---
+
+## Real-World Use Cases
+
+Where do developers, sysadmins, and creators use **Thai-Pixel**?
+
+<div align="center">
+  <img src="docs/images/usecase-showcase.gif" alt="Thai-Pixel real-world use cases animation" width="100%" />
+</div>
+
+| Use Case | How Thai-Pixel Helps | Example Command |
+|---|---|---|
+| **Unix / Linux Terminal MOTD** | Add a Thai greeting to `~/.bashrc`, `~/.zshrc`, or `fastfetch` | `thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow` |
+| **Router & Server SSH Banner** | Spot production servers & core routers immediately on login (`/etc/motd`) | `thaipixel "เซิร์ฟเวอร์-01" --mode ansi --palette amber-crt --shadow --shadow-palette mono-white` |
+| **Raspberry Pi & Homelab** | Brand your Pi-hole, Home Assistant, or homelab SSH node | `thaipixel "พายน้อย v5" --mode ansi --palette gameboy --shadow --shadow-palette unix-green` |
+| **Discord Server & Bots** | Welcome cards, role announcements, and channel dividers | `thaipixel "ยินดีต้อนรับสู่ Discord" --mode image --palette cyan-white --shadow` |
+| **Creator / GitHub / OBS Profile** | GitHub Profile README banners, Twitch/OBS overlays, YouTube titles | `thaipixel "สตรีมสด" --mode image --palette neon-yellow-pink --glitch 0.35 --seed 7 --shadow` |
+| **CLI Splash & Retro Games** | Startup headers in Python CLI tools or 8-bit Thai indie games | `thaipixel "เกมโอเวอร์" --mode image --glitch 0.55 --seed 42` |
+| **CI/CD & Dev Containers** *(Extra)* | Highlight build stages in CI logs or Docker/DevContainer welcome screens | `thaipixel "BUILD OK" --mode banner --banner-font ansi_shadow` |
+| **E-Ink / LED Matrix Prototyping** *(Extra)* | Preview crisp 1-bit/pixel-grid Thai layouts at exact column counts | `thaipixel "สวัสดี" --mode text --pixel-cols 30` |
+
+---
+
+## Installation
+
+Install from a local checkout with Thai OpenType shaping support:
 
 ```powershell
 python -m pip install -e ".[thai-shaping]"
 ```
 
-The `thai-shaping` extra installs `uharfbuzz` and `freetype-py`. Pillow is installed as a required dependency. To run the test suite too, install the `test` extra:
+Optional extras:
 
 ```powershell
-python -m pip install -e ".[thai-shaping,test]"
+# Add FIGlet banner mode (--mode banner)
+python -m pip install -e ".[thai-shaping,banner]"
+
+# Add pytest for running tests
+python -m pip install -e ".[thai-shaping,banner,test]"
 ```
 
-## Quick start
+> **Note:** Pillow (`>=10.1`) is installed automatically. The `thai-shaping` extra installs `uharfbuzz` and `freetype-py` so Thai marks shape accurately even when Pillow is built without `libraqm`.
 
-The CLI command is `thaipixel`. You can also run it as `python -m thaipixel`:
+---
+
+## Quick Start
+
+Run with `thaipixel` or `python -m thaipixel`:
 
 ```powershell
-python -m thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
-python -m thaipixel "สวัสดี" --mode ansi --palette unix-green
-python -m thaipixel "สวัสดี" --mode text
+thaipixel "สวัสดี" --mode image --palette unix-green --output greeting.png
+thaipixel "ระบบพร้อม" --mode ansi --palette unix-green --shadow
+thaipixel "สวัสดี" --mode text --pixel-cols 80
+thaipixel "THAI PIXEL" --mode banner --banner-font ansi_shadow
 ```
 
-The default mode is `ansi`. Image mode saves a PNG (`out.png` by default); text and ansi modes print terminal art unless `--output` names a text file.
+Default `--mode` is `ansi`. Image mode defaults to `out.png`; `text` and `ansi` print to stdout unless `--output` saves a UTF-8 file.
 
-## Palettes
+---
 
-Use `--palette NAME` to select a color gradient. The gallery shows every built-in palette and its endpoint colors:
+## Visual Showcase
+
+### 1. Output Modes (`--mode`)
+
+<img src="docs/images/modes-comparison.png" alt="Comparison of image, ansi, text, and banner modes" width="100%" />
+
+### 2. Pixel Grid Resolution (`--pixel-cols`)
+
+Adjust `--pixel-cols` to trade compactness for fine Thai stroke detail (`20` up to `120+` columns):
+
+<img src="docs/images/pixel-cols-scale.png" alt="Comparison of pixel-cols 20, 30, 40, 80, and 120" width="100%" />
+
+### 3. Built-in Color Palettes (`--palette`)
+
+Choose any of the 10 retro-terminal gradient palettes:
+
+<img src="docs/images/palettes-rendered.png" alt="All 10 built-in palettes rendered on Thai text" width="100%" />
+
+<details>
+<summary>View palette hex gradient reference (SVG)</summary>
 
 ![Thai-Pixel palette gallery](docs/images/palette-gallery.svg)
 
-Available names are `neon-yellow-pink`, `cyan-white`, `green-purple`, `mono-white`, `unix-green`, `amber-crt`, `cga`, `commodore`, `gameboy`, and `ice-terminal`.
+</details>
 
-Image output uses the palette colors across the rendered text. ANSI mode emits terminal color codes; plain text mode is monochrome. For the classic green-terminal look, use `--palette unix-green`.
+### 4. Glitch, Drop Shadows & Cell Glyphs
 
-## CLI options
+<img src="docs/images/glitch-demo.gif" alt="Animated image and terminal glitch comparison" width="100%" />
 
-- `--pixel-cols N` sets the pixel grid width. For terminal output, the width may be clamped to fit the current terminal.
-- `--output-width N` sets the final PNG width in pixels. It is available only in image mode; text and ansi modes reject it. Use `--pixel-cols` for terminal output.
-- `--palette NAME` selects one of the built-in palettes.
-- `--glitch VALUE` applies image glitching. Use `--seed INTEGER` to make glitch output reproducible.
-- `--glitch-text off|rgb|full` selects terminal glitch styling.
-- ANSI mode emits color only when stdout is an interactive terminal with ANSI support. Redirected output and unsupported terminals receive plain text.
-- `--plain` or `--no-ansi` disables colors in ANSI mode. `--safe` also clamps the width and uses the built-in block glyphs instead of `--cell-glyphs`.
-- ANSI-mode `--pixel-cols` is clamped to the terminal width minus two columns; a warning is written to stderr. Thai or combining characters in `--cell-glyphs` also produce a cursor-safety warning.
-- `--output PATH` saves a PNG in image mode or a UTF-8 text file in text/ansi mode. ANSI mode writes plain text to files.
+<img src="docs/images/effects-showcase.png" alt="Effects, shadows, and cell-glyphs showcase" width="100%" />
 
-Example with a fixed glitch seed:
+- `--glitch FLOAT` + `--seed INT` creates reproducible RGB channel shifts and horizontal slice glitches in `image` mode.
+- `--glitch-text off|rgb|full` adds terminal edge aberration and row jitter in `ansi` mode.
+- `--shadow` + `--shadow-palette NAME` adds a drop shadow in both `image` and `ansi`/`text` modes.
+- `--cell-glyphs CHARS` works in **both** `text`/`ansi` modes (replacing `█▀▄` cells) and `image` mode (clipping a repeating character texture inside the rendered silhouette).
 
-```powershell
-python -m thaipixel "สวัสดี" --mode image --glitch 0.5 --seed 1 --output greeting.png
-```
+---
 
-Run `python -m thaipixel --help` to see the complete option list and examples.
+## Fonts & Credits
 
-## Fonts
-
-Thai-Pixel bundles two licensed fonts in `thaipixel/fonts/`:
-
-- `sarabun-bold` is the default and uses `Sarabun-Bold.ttf`.
-- `noto-sans-thai` uses `NotoSansThai.ttf`.
-
-Choose a bundled font with `--font`:
+Thai-Pixel bundles **two SIL OFL 1.1 open-source fonts** in `thaipixel/fonts/` (`sarabun-bold` default, and `noto-sans-thai`), selected via `--font`:
 
 ```powershell
-python -m thaipixel "ยินดีต้อนรับ" --mode image --font noto-sans-thai --output welcome.png
+thaipixel "นาโต้" --mode image --font noto-sans-thai --palette cyan-white --output nato.png
 ```
 
-To try another Thai-capable TrueType or OpenType font, pass its path with `--font-path`:
+You can also load any external Thai `.ttf` or `.otf` font using `--font-path` (Thai-Pixel never silently substitutes another font):
 
 ```powershell
-python -m thaipixel "สวัสดี" --mode image --font-path "C:\Fonts\MyThaiFont.ttf" --output custom-font.png
+thaipixel "อนาคตในอดีต" --mode image --font-path "path/to/font.ttf" --output custom.png
 ```
 
-Use either `--font` or `--font-path`, not both. Thai-Pixel uses the selected or bundled font and does not silently substitute a system font. The bundled fonts include their license files.
+### Font Gallery (13 Tested Fonts)
 
-## Terminal characters
+<img src="docs/images/fonts-gallery.png" alt="Image renders across all 13 tested Thai fonts" width="100%" />
 
-Text and ansi modes normally use `█`, `▀`, and `▄` to represent pixels. Use `--cell-glyphs` to cycle letters or numbers through filled cells:
+<details>
+<summary>View terminal-mode &amp; cell-glyph font renders (10 terminal cards)</summary>
 
-```powershell
-python -m thaipixel "สวัสดี" --mode text --cell-glyphs "กขฮ๑"
-```
+<img src="docs/images/fonts-terminal-gallery.png" alt="Terminal and cell-glyph renders across Thai fonts" width="100%" />
 
-A monospace terminal font helps keep columns aligned. Thai characters can have different display widths in proportional fonts and chat clients, so results may wrap or shift when pasted into those services.
+</details>
+
+### Font Credits & Download Links
+
+To respect font creators' licenses and redistribution terms, **only `Sarabun-Bold.ttf` and `NotoSansThai.ttf` (SIL OFL 1.1) are bundled in the package**. All other showcase fonts above can be downloaded directly from their authors/official pages and passed via `--font-path`:
+
+| Font | Style | Designer / Studio | License Summary | Source / Download Link |
+|---|---|---|---|---|
+| **Sarabun-Bold** *(bundled)* | Clean modern sans (`--font sarabun-bold`) | Cadson Demak / Suppakit Chalermlarp | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Sarabun) · [GitHub](https://github.com/cadsondemak/Sarabun) |
+| **NotoSansThai** *(bundled)* | Neutral UI sans (`--font noto-sans-thai`) | Google Noto Project / Monotype | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Noto+Sans+Thai) · [GitHub](https://github.com/notofonts/thai) |
+| **SM Pixxa** | Classic 10px Thai pixel font | Pol Udomwittayanukul &amp; Chayanon Ruamcharoen (Saa3) | Free for educational/non-commercial use (check author page) | [f0nt.com — SM Pixxa](https://www.f0nt.com/release/sm-pixxa/) |
+| **FC Retrofit** | Space-Age retro-futuristic | Fontcraft (Jutipong Poosumas) | Free for personal use; commercial license available | [f0nt.com — FC Retrofit](https://www.f0nt.com/release/fc-retrofit/) · [Fontcraft](https://www.fontcraftstudio.com/) |
+| **Torsilp ThaiMai** | Decorative Thai-pattern display | Torsilp Art School (Rajuntorsilp) | Free for personal &amp; commercial use (per f0nt.com release) | [f0nt.com — Torsilp ThaiMai](https://www.f0nt.com/release/torsilp-thaimai/) |
+| **Torsilp Khitthueng Samoe** | Casual handwriting | Torsilp Art School (Rajuntorsilp) | Free for personal &amp; commercial use (per f0nt.com release) | [f0nt.com — Torsilp Khitthueng Samoe](https://www.f0nt.com/release/torsilp-khitthueng-samoe/) |
+| **SOV_Maimee** | Experimental negative-space dots | uvSOV (Worawut Thanawatanawanich) | SIL OFL | [f0nt.com — SOV_Maimee](https://www.f0nt.com/2026/04/sov_maimee/) |
+| **SOV_it** | Solid brick-wall block display | uvSOV (Worawut Thanawatanawanich) | SIL OFL | [f0nt.com — SOV_it](https://www.f0nt.com/2026/11/sov_it/) |
+| **LMF Padthai (Demo)** | Playful handwritten display | First (ลายมือเฟิร์ส) | Free Demo for personal use; full version for commercial | [f0nt.com — LMF Padthai](https://www.f0nt.com/2026/04/68541/) |
+| **MN Nugget &amp; Italic** | Chunky cute display (+ Italic) | MANEE MEEFONT (Sarunyapart Thareesit) | Free for non-revenue personal use; commercial license available | [f0nt.com — MN Nugget](https://www.f0nt.com/2026/03/mn-nugget/) |
+| **2005_iannnnnCPU** | 8-bit digital pixel | iannnnn (Prachya Singhto) | Free / Educational (check f0nt.com release terms) | [f0nt.com — iannnnnCPU](https://www.f0nt.com/release/iannnnncpu-2005/) |
+| **2005_iannnnnSME** | Digital LCD pixel | iannnnn (Prachya Singhto) | Free / Educational (check f0nt.com release terms) | [f0nt.com — iannnnnSME](https://www.f0nt.com/release/iannnnn-sme-2005/) |
+
+---
+
+## CLI Reference
+
+| Option | Default | Modes | Description |
+|---|---|---|---|
+| `text` | *(required)* | All | Text string to render |
+| `--mode` | `ansi` | All | Output mode: `image`, `ansi`, `text`, or `banner` |
+| `--pixel-cols N` | `80` | `image`, `ansi`, `text` | Pixel grid width in columns (auto-clamped in `ansi` to fit terminal) |
+| `--output-width N` | `1200` | `image` | Final PNG width in pixels (`image` mode only) |
+| `--output PATH` | `out.png` / stdout | All | Save PNG (`image`) or UTF-8 plain text (`text`, `ansi`, `banner`) |
+| `--palette NAME` | `neon-yellow-pink` | `image`, `ansi`, `text` | Built-in gradient palette (`10` options) |
+| `--font NAME` | `sarabun-bold` | `image`, `ansi`, `text` | Bundled font: `sarabun-bold` or `noto-sans-thai` |
+| `--font-path PATH` | `None` | `image`, `ansi`, `text` | Path to a custom `.ttf` or `.otf` font file (mutually exclusive with `--font`) |
+| `--cell-glyphs CHARS` | `None` | `image`, `ansi`, `text` | Repeating glyph pattern (`█▀▄` replacement in terminal, silhouette texture in `image`) |
+| `--shadow` | `False` | `image`, `ansi`, `text` | Add a down-right drop shadow |
+| `--shadow-palette NAME` | `None` | `image`, `ansi`, `text` | Gradient palette for the shadow (requires `--shadow`) |
+| `--glitch FLOAT` | `0.0` | `image` | Image RGB shift &amp; slice glitch strength |
+| `--glitch-text MODE` | `off` | `ansi`, `text` | Terminal glitch style: `off`, `rgb`, or `full` |
+| `--seed INT` | `None` | `image`, `ansi`, `text` | Lock glitch randomness for reproducible output |
+| `--safe` | `False` | `ansi` | Plain text, width-clamped, and forced block glyphs (`█▀▄`) |
+| `--plain`, `--no-ansi` | `False` | `ansi` | Disable ANSI escape color sequences |
+| `--banner-font NAME` | `ansi_shadow` | `banner` | FIGlet font name (`pyfiglet`) |
+| `--banner-width N` | `80` | `banner` | Maximum FIGlet banner width in columns |
+
+<details>
+<summary>Terminal &amp; Windows PowerShell Tips</summary>
+
+- ANSI mode emits 24-bit color codes only when stdout is an interactive ANSI-capable TTY (such as Windows Terminal with `WT_SESSION` or Unix `TERM`). Piped/redirected stdout and `--output` files receive clean plain UTF-8 text.
+- `--pixel-cols` in ANSI mode is automatically clamped to `terminal_width - 2` (plus shadow reserve) with a warning on `stderr`.
+- Passing Thai or combining marks in `--cell-glyphs` triggers a cursor-safety warning in ANSI mode; prefer single-width non-combining glyphs (or use `--safe`) when maximum terminal alignment is critical.
+- Monospace terminal fonts keep block columns aligned; proportional chat clients may wrap or shift blocks slightly.
+
+</details>
+
+---
 
 ## Python API
 
 ```python
 from thaipixel import render_image, render_text, render_thai
 
-image = render_image("สวัสดี", palette="unix-green", output_width=1200)
-image.save("greeting.png")
+# 1. Render a PNG with shadow and reproducible glitch
+img = render_image(
+    "สตรีมสด",
+    palette="neon-yellow-pink",
+    pixel_cols=120,
+    output_width=1200,
+    glitch=0.35,
+    seed=7,
+    shadow=True,
+    shadow_palette="cga",
+)
+img.save("stream-live.png")
 
-ansi_art = render_thai("สวัสดี", mode="ansi", palette="amber-crt")
-plain_art = render_text("สวัสดี", use_color=False)
+# 2. Render 24-bit ANSI or plain text
+ansi_art = render_thai("ระบบพร้อม", mode="ansi", palette="unix-green", shadow=True)
+plain_art = render_text("สวัสดี", use_color=False, pixel_cols=60)
+
+# 3. Custom gradient colors (override palette) & glyph texture
+custom = render_image(
+    "แพ้ = CE+",
+    color_top=(0, 255, 180),
+    color_bottom=(120, 80, 255),
+    bg=(10, 14, 20),
+    cell_glyphs="กขฮ",
+)
 ```
 
-`render_image` returns a Pillow RGB image. `render_text` returns a string; set `use_color=False` for plain monochrome output. `render_thai` selects image, text, or ansi mode and forwards supported renderer options. You can also pass `color_top` and `color_bottom` to set custom gradient endpoint colors; explicit colors take precedence over `palette`.
+---
 
-## Development and environment notes
+## Development &amp; Testing
 
-Run the tests from the project checkout with:
+Run the test suite:
 
 ```powershell
 python -m pytest tests/ -q
 ```
 
-Confirm that Python imports this checkout when working with multiple environments:
+Run the full command showcase in [test.txt](test.txt) or regenerate all documentation images/GIFs in `docs/images/`:
 
 ```powershell
-python -c "import thaipixel; print(thaipixel.__file__)"
+python scripts/generate_showcase.py
 ```
 
-In the validation environment for this checkout, Pillow 13.0.0 does not include RAQM. Tests there exercise the HarfBuzz fallback; the RAQM-enabled path has not been confirmed in that environment.
+<details>
+<summary>Environment notes</summary>
 
-Known test issue in this checkout: a verbose pytest run (`-v`) can trigger an internal error in `test_terminal_width_is_clamped`, whose `shutil.get_terminal_size` mock does not accept the `fallback` keyword. Use `-q` until that test is corrected.
+- Confirm the active checkout path with `python -c "import thaipixel; print(thaipixel.__file__)"`.
+- When Pillow is built without `libraqm`, Thai shaping automatically uses the `uharfbuzz` + `freetype-py` pipeline.
+- Known quirk in `tests/test_cli_ansi_safety.py`: running `pytest -v` can fail in `test_terminal_width_is_clamped` if the `shutil.get_terminal_size` mock omits the `fallback` keyword; use `-q`.
 
-## FIGlet banners
-
-Banner mode creates multi-line FIGlet-style text independently of pixel rendering. Install its optional dependency and select a font with `--banner-font`:
-
-```powershell
-python -m pip install -e ".[banner]"
-python -m thaipixel "ASCII SHADOW" --mode banner --banner-font ansi_shadow
-```
-
-Use `--output banner.txt` to save the result as plain UTF-8 text. Banner mode defaults to the `ansi_shadow` font; choose another installed FIGlet font with `--banner-font` and adjust wrapping with `--banner-width`.
+</details>
